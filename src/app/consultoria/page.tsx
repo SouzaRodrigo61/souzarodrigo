@@ -4,6 +4,9 @@ import Link from "next/link"
 const MAIL =
   "mailto:souza.rodrigo61@gmail.com?subject=Conversa%20sobre%20consultoria%20t%C3%A9cnica&body=O%20que%20voc%C3%AA%20quer%20resolver%20(1%20par%C3%A1grafo)%3A%0A%0AStack%20ou%20app%20envolvido%3A%0A%0APrazo%20que%20voc%C3%AA%20tem%20em%20mente%3A"
 
+const CV_REQUEST_MAIL =
+  "mailto:souza.rodrigo61@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20CV"
+
 export const metadata: Metadata = {
   title: "Consultoria técnica: mobile, fintech e IA | Rodrigo Souza",
   description:
@@ -58,26 +61,27 @@ const provas = [
 export default function Consultoria() {
   return (
     <div className="force-dark relative min-h-screen bg-[#050507] text-zinc-200">
-      <div aria-hidden className="pointer-events-none fixed left-1/2 top-0 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/[0.07] blur-[140px]" />
+      <div aria-hidden className="pointer-events-none fixed left-1/2 top-0 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/[0.06] blur-[140px]" />
       <main className="relative z-10 mx-auto max-w-4xl space-y-16 px-6 py-14 sm:py-20">
         <header className="space-y-6">
-          <div className="flex items-center justify-between gap-4 font-mono text-xs">
-            <Link href="/" className="text-emerald-300/85 hover:underline">
+          <div className="flex items-center justify-between gap-4 text-xs font-medium">
+            <Link href="/" className="text-emerald-400 hover:underline">
               ← souzarodrigo.com.br
             </Link>
             <div className="flex items-center gap-4 text-zinc-400">
               <Link href="/en" className="hover:text-zinc-100">EN</Link>
-              <a href="/cv/pt" className="hover:text-zinc-100">CV (PDF)</a>
+              <a href={CV_REQUEST_MAIL} className="hover:text-zinc-100">Solicitar CV</a>
             </div>
           </div>
 
-          <div className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-300/85">
+          <p className="text-sm font-medium text-zinc-400">
             Consultoria técnica · Mobile, fintech e IA
-          </div>
-          <h1 className="text-4xl font-semibold leading-[1.06] tracking-tight text-zinc-50 sm:text-5xl">
-            Diagnóstico e arquitetura sênior, com <span className="font-serif font-normal italic text-emerald-200">escopo fechado.</span>
+          </p>
+          <h1 className="text-balance text-[clamp(2.2rem,4.6vw,3.3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-zinc-50">
+            Diagnóstico e arquitetura sênior,{" "}
+            <span className="text-zinc-400">com escopo fechado.</span>
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+          <p className="max-w-2xl text-[15px] leading-[1.68] text-zinc-300 sm:text-base">
             Além da atuação em times de engenharia de produto, realizo consultorias pontuais em arquitetura mobile (iOS, Flutter, React Native), SDKs B2B2C e adoção de agentes de IA sob testes — sempre mediante disponibilidade de agenda.
           </p>
           <a
@@ -89,15 +93,15 @@ export default function Consultoria() {
         </header>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-zinc-50">Onde posso ajudar</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-zinc-50">Onde posso ajudar</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {ofertas.map((o) => (
               <article key={o.nome} className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0b0b0e] p-5 transition-colors hover:border-emerald-400/30">
-                <h3 className="font-serif text-2xl italic text-zinc-50">{o.nome}</h3>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-300/80">{o.para}</p>
-                <p className="text-sm leading-relaxed text-zinc-300">{o.texto}</p>
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-zinc-50">{o.nome}</h3>
+                <p className="text-xs font-medium text-emerald-400">{o.para}</p>
+                <p className="text-[15px] leading-[1.62] text-zinc-300">{o.texto}</p>
                 <p className="mt-auto border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-400">
-                  <span className="text-zinc-200">Entrega: </span>
+                  <span className="font-medium text-zinc-200">Entrega: </span>
                   {o.entrega}
                 </p>
               </article>
@@ -106,11 +110,11 @@ export default function Consultoria() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-zinc-50">Formato de trabalho</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-zinc-50">Formato de trabalho</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {combinados.map(([t, d]) => (
               <li key={t} className="rounded-2xl border border-white/10 bg-[#0b0b0e] p-4">
-                <div className="text-sm font-semibold text-zinc-100">{t}</div>
+                <div className="text-[15px] font-semibold text-zinc-100">{t}</div>
                 <div className="mt-1 text-sm leading-relaxed text-zinc-400">{d}</div>
               </li>
             ))}
@@ -118,11 +122,11 @@ export default function Consultoria() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-zinc-50">Histórico em produção</h2>
+          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-zinc-50">Histórico em produção</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             {provas.map(([n, t]) => (
               <div key={n} className="space-y-1.5 rounded-2xl border border-white/10 bg-[#0b0b0e] p-4">
-                <div className="font-serif text-2xl italic text-emerald-200">{n}</div>
+                <div className="text-xl font-semibold tracking-[-0.025em] tabular-nums text-zinc-50">{n}</div>
                 <div className="text-sm leading-relaxed text-zinc-300">{t}</div>
               </div>
             ))}
@@ -139,8 +143,8 @@ export default function Consultoria() {
           <a className="hover:text-emerald-300" href="https://www.linkedin.com/in/souzarodrigo61" target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
-          <a className="hover:text-emerald-300" href="/cv/pt">
-            CV (PDF)
+          <a className="hover:text-emerald-300" href={CV_REQUEST_MAIL}>
+            Solicitar CV por email
           </a>
         </footer>
       </main>

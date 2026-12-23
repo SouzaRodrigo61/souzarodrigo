@@ -37,22 +37,22 @@ export const MarkdownRenderer = ({ content, className = "", skipFirstH1 = false 
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children }) => (
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4 mt-8 pb-2 border-b border-black/10 dark:border-white/5">{children}</h1>
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-zinc-50 mb-4 mt-8 pb-2 border-b border-white/10">{children}</h1>
           ),
           h2: ({ children }) => (
-            <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4 mt-8">{children}</h2>
+            <h2 className="text-xl md:text-2xl font-semibold tracking-[-0.025em] text-zinc-100 mb-3 mt-7">{children}</h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-lg md:text-xl font-semibold text-emerald-600 dark:text-emerald-400 mb-3 mt-6">{children}</h3>
+            <h3 className="text-base md:text-lg font-semibold tracking-[-0.015em] text-zinc-100 mb-2 mt-5">{children}</h3>
           ),
           p: ({ children }) => (
-            <p className="text-zinc-700 dark:text-zinc-300 mb-4 leading-relaxed text-sm md:text-base">{children}</p>
+            <p className="text-zinc-300 mb-4 leading-[1.68] text-[15px] md:text-base">{children}</p>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc list-inside mb-4 text-zinc-700 dark:text-zinc-300 space-y-2 text-sm md:text-base">{children}</ul>
+            <ul className="list-disc list-inside mb-4 text-zinc-300 space-y-2 text-[15px] md:text-base leading-[1.65]">{children}</ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal list-inside mb-4 text-zinc-700 dark:text-zinc-300 space-y-2 text-sm md:text-base">{children}</ol>
+            <ol className="list-decimal list-inside mb-4 text-zinc-300 space-y-2 text-[15px] md:text-base leading-[1.65]">{children}</ol>
           ),
           li: ({ children }) => (
             <li className="text-zinc-700 dark:text-zinc-300">{children}</li>

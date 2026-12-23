@@ -22,18 +22,18 @@ export function CreditsStrip({ items }: { items: { name: string; role: string }[
     <ul key={key} className="flex shrink-0 items-center gap-12 pr-12" aria-hidden={key === "b"}>
       {items.map((c) => (
         <li key={c.name} className="flex shrink-0 items-baseline gap-3 whitespace-nowrap">
-          <span className="font-serif text-3xl italic text-zinc-100 sm:text-4xl">{c.name}</span>
-          <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">{c.role}</span>
+          <span className="text-xl font-semibold tracking-[-0.025em] text-zinc-200 sm:text-2xl">{c.name}</span>
+          <span className="text-xs text-zinc-400">{c.role}</span>
         </li>
       ))}
     </ul>
   )
   return (
     <div className="space-y-4">
-      <div className="text-center font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">
+      <p className="text-center text-sm font-medium text-zinc-400">
         Onde a engenharia rodou em produção
-      </div>
-      <div className="credits-mask overflow-hidden border-y border-white/10 py-6">
+      </p>
+      <div className="credits-mask overflow-hidden border-y border-white/10 py-5">
         <div className="credits-track flex w-max">
           {row("a")}
           {row("b")}

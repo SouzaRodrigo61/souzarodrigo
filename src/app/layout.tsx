@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
@@ -13,17 +13,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
 const SITE_URL = "https://souzarodrigo.com.br";
-const TITLE = "Rodrigo Souza — Senior Software Engineer | Mobile em Fintech & Engenharia AI-first";
+const TITLE = "Rodrigo Souza — Senior iOS & Full-Stack Engineer";
 const DESCRIPTION =
-  "Engenheiro de software sênior em Brasília com 10+ anos em apps de missão crítica: Loterias Caixa iOS, fintech de crédito consignado (Flutter/React Native), Banco do Brasil, PagSeguro. Swift, Flutter, Rust e engenharia AI-first com agentes de IA.";
+  "Engenheiro de software sênior em Brasília com 10+ anos em apps e backends de missão crítica: Loterias Caixa iOS (4–5M usuários), crédito consignado (Flutter/React Native), Banco do Brasil e PagSeguro.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,7 +36,6 @@ export const metadata: Metadata = {
     "Sistemas Distribuídos",
     "FinTech",
     "Mobile Developer",
-    "Tech Lead",
   ],
   authors: [{ name: "Rodrigo Santos de Souza", url: SITE_URL }],
   creator: "Rodrigo Santos de Souza",
@@ -67,7 +59,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: dark)", color: "#050507" },
   ],
 };
 
@@ -78,7 +70,7 @@ const personJsonLd = {
   alternateName: "Rodrigo Souza",
   url: SITE_URL,
   email: "mailto:souza.rodrigo61@gmail.com",
-  jobTitle: "Senior Software Engineer",
+  jobTitle: "Senior iOS & Full-Stack Engineer",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Brasília",
@@ -109,7 +101,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} font-sans bg-background text-foreground antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 min-h-screen relative`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans bg-background text-foreground antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 min-h-screen relative`}
       >
         <script
           type="application/ld+json"
