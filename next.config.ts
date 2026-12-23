@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         destination: '/cv/pt',
         permanent: true,
       },
+      {
+        source: '/pt',
+        destination: '/',
+        permanent: true,
+      },
     ];
   },
 

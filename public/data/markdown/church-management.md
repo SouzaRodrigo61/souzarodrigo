@@ -2,21 +2,20 @@
 
 ## Visão Geral
 
-Plataforma de campanhas e gestão financeira, mantida como trabalho voluntário. Nasceu como app em Flutter e evoluiu para Next.js + Rust com arquitetura multi-tenant.
+Plataforma de campanhas e gestão financeira, mantida como trabalho voluntário. Nasceu como app em Flutter e evoluiu para **Next.js + Rust (Axum + PostgreSQL)** com arquitetura multi-tenant isolada por organização.
 
 ## O que este projeto demonstra
 
 ### Evolução de arquitetura
-- do MVP mobile em Flutter para web com Next.js e backend em Rust, quando o produto passou a exigir mais de uma organização no mesmo sistema;
-- decisão guiada pela necessidade (isolamento e custo), não pela moda.
+- transição do MVP mobile em Flutter para aplicação web em Next.js com backend em Rust quando o sistema passou a atender múltiplas organizações simultaneamente;
+- decisão guiada por isolamento de dados, previsibilidade operacional e baixa pegada de memória.
 
-### Multi-tenancy
-- dados separados por organização, com a identificação do tenant presente em todas as consultas;
-- autenticação por JWT e backend em Axum.
+### Multi-tenancy isolado
+- dados segregados por organização no PostgreSQL, com escopo de tenant aplicado em todas as consultas;
+- autenticação por JWT e API escrita em Rust com Axum.
 
-### Redução de custo de infraestrutura
-- saída de uma plataforma PaaS (**USD 16/mês**) para uma VPS autogerenciada no Brasil, com custo fixo de cloud **USD 0**;
-- deploy automatizado com Coolify e Docker, mantendo a operação simples para uma pessoa só.
+### Operação própria em VPS no Brasil
+- deploy automatizado em VPS própria no Brasil com **Coolify** e **Docker**, reduzindo latência para os usuários locais e mantendo operação simples e reprodutível.
 
 ## Stack
 

@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 const MAIL =
-  "mailto:souza.rodrigo61@gmail.com?subject=Conversa%20sobre%20projeto&body=O%20que%20voc%C3%AA%20quer%20resolver%20(1%20par%C3%A1grafo)%3A%0A%0AStack%20ou%20app%20envolvido%3A%0A%0APrazo%20que%20voc%C3%AA%20tem%20em%20mente%3A"
+  "mailto:souza.rodrigo61@gmail.com?subject=Conversa%20sobre%20consultoria%20t%C3%A9cnica&body=O%20que%20voc%C3%AA%20quer%20resolver%20(1%20par%C3%A1grafo)%3A%0A%0AStack%20ou%20app%20envolvido%3A%0A%0APrazo%20que%20voc%C3%AA%20tem%20em%20mente%3A"
 
 export const metadata: Metadata = {
-  title: "Engenheiro sênior independente: mobile, fintech e IA | Rodrigo Souza",
+  title: "Consultoria técnica: mobile, fintech e IA | Rodrigo Souza",
   description:
-    "Diagnóstico de app mobile, SDK e integração para parceiros, engenharia com IA para times e capacidade dedicada. Escopo por escrito, prazo combinado e entrega toda semana.",
+    "Diagnóstico de app mobile, arquitetura de SDK para parceiros e adoção de engenharia com IA para times — em projetos pontuais com escopo fechado.",
   alternates: { canonical: "/consultoria" },
 }
 
@@ -15,83 +16,88 @@ const ofertas = [
     nome: "Diagnóstico de app mobile",
     para: "Flutter, iOS ou React Native em produção",
     texto:
-      "O app trava, demora para abrir ou ninguém sabe medir o que acontece. Eu olho desempenho, falhas, monitoramento e o caminho de entrega até a loja, e devolvo um relatório com o que arrumar primeiro e por quê.",
-    entrega: "Relatório, plano em ordem de prioridade e uma conversa para tirar dúvidas.",
+      "Quando o app apresenta travamentos, queda de performance ou falta de visibilidade em produção, faço uma auditoria técnica de arquitetura, telemetria e esteira de publicação, devolvendo um plano priorizado do que corrigir primeiro.",
+    entrega: "Relatório técnico, ordem de prioridade e sessão de alinhamento com o time.",
   },
   {
     nome: "SDK e integração para parceiros",
-    para: "Produto que precisa rodar dentro do app de outra empresa",
+    para: "Produto embarcado em apps de terceiros (B2B2C)",
     texto:
-      "Já construí SDK white-label em React Native e em Flutter: publicação automatizada, proteção dos dados sensíveis e um jeito de desligar um fluxo à distância se algo der errado.",
-    entrega: "Entrega por etapas, com demonstração ao fim de cada uma.",
+      "Experiência direta construindo SDK white-label em React Native e Flutter: publicação automatizada (OIDC), criptografia ponta a ponta de dados sensíveis e feature flags com kill switch remoto.",
+    entrega: "Arquitetura de referência ou entrega por marcos definidos em contrato.",
   },
   {
     nome: "Engenharia com IA para times",
-    para: "Times que já usam Claude Code, Copilot ou Cursor e têm resultado irregular",
+    para: "Times que usam Claude Code, Codex ou Cursor com resultado irregular",
     texto:
-      "Eu ajudo a montar o jeito de trabalhar: especificar antes, conferir depois e saber quando dá para aceitar o que a IA escreveu. Entreguei em produção um sistema de pagamentos feito com IA (R$ 2M+ em mais de 30 eventos) e uso agentes todos os dias.",
-    entrega: "Conversa de diagnóstico, um combinado de trabalho para o time e acompanhamento nas primeiras semanas.",
+      "Ajudo a estruturar um fluxo confiável: especificação antes do código, revisão independente e testes automatizados. Entreguei em produção o DivinaPay (R$ 2M+ em 30+ eventos) — arquitetura própria em Rust/Flutter, acelerada por agentes sob testes — e opero com agentes todos os dias.",
+    entrega: "Diagnóstico do fluxo atual, guia prático para o time e acompanhamento inicial.",
   },
   {
-    nome: "Capacidade dedicada",
-    para: "Quem precisa de um sênior por algumas horas fixas por semana",
+    nome: "Acompanhamento técnico pontual",
+    para: "Revisão de arquitetura ou destravamento de fase específica",
     texto:
-      "Horas reservadas todo mês, prioridades definidas em conjunto e uma demonstração por semana. Serve para tocar um app, destravar um time ou cobrir uma fase do projeto.",
-    entrega: "Horas fixas, relatório curto por semana e prioridades visíveis para os dois lados.",
+      "Sessões recorrentes ou entregas com início e fim claros para destravar decisões críticas de mobile, observabilidade ou integração backend, sempre conforme disponibilidade de agenda.",
+    entrega: "Escopo escrito, marcos objetivos e checkpoints semanais.",
   },
 ]
 
 const combinados = [
-  ["Escopo por escrito", "Antes de começar, o que entra e o que fica de fora."],
-  ["Prazo meu, com folga", "Eu estimo e explico a conta. Se mudar o pedido, mudamos a conversa, não o relógio escondido."],
-  ["Entrega toda semana", "Uma demonstração curta, para você ver andar."],
-  ["Mudança vira orçamento", "Pedido fora do combinado é orçado à parte, sem surpresa no fim."],
-  ["Pagamento em etapas", "Metade na assinatura, o resto conforme as entregas."],
-  ["Poucos clientes por vez", "Para eu responder rápido e não virar fila."],
+  ["Escopo fechado por escrito", "Antes de começar, fica claro o que entra, o que fica de fora e qual é o critério de conclusão."],
+  ["Estimativa transparente", "Prazo realista com justificativa técnica. Se o escopo muda, reavaliamos antes de seguir."],
+  ["Checkpoints semanais", "Demonstração objetiva do avanço, sempre com código ou artefato verificável."],
+  ["Disponibilidade alinhada", "Atuação pontual e sob consulta de agenda, para manter foco total em cada compromisso assumido."],
 ]
 
 const provas = [
-  ["R$ 2M+", "processados em mais de 30 eventos no DivinaPay, uma plataforma de pagamentos que cofundei (encerrada em 2025)"],
-  ["10+ anos", "de mobile e backend para banco e fintech: Caixa, Banco do Brasil, PagSeguro"],
-  ["RN e Flutter", "SDK entregue a parceiros nas duas tecnologias, com publicação automatizada"],
+  ["4–5M usuários", "3+ anos no app iOS das Loterias Caixa (VoiceOver, Apple Wallet e picos como a Mega da Virada)"],
+  ["-90% em batch", "Migração de 20 GB no Banco do Brasil (COBOL para Java Quarkus/Spring Batch): de 50 min para 5 min"],
+  ["RN e Flutter", "SDK white-label entregue nas duas stacks para operação B2B2C (incluindo parceiro com 200 mil funcionários)"],
 ]
 
 export default function Consultoria() {
   return (
     <div className="force-dark relative min-h-screen bg-[#050507] text-zinc-200">
-      <div aria-hidden className="pointer-events-none fixed left-1/2 top-0 -z-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[140px]" />
-      <main className="relative z-10 mx-auto max-w-4xl space-y-20 px-6 py-16">
+      <div aria-hidden className="pointer-events-none fixed left-1/2 top-0 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/[0.07] blur-[140px]" />
+      <main className="relative z-10 mx-auto max-w-4xl space-y-16 px-6 py-14 sm:py-20">
         <header className="space-y-6">
-          <a href="/" className="font-mono text-xs text-emerald-300/80 hover:underline">
-            ← souzarodrigo.com.br
-          </a>
-          <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-emerald-300/80">
-            Engenheiro independente · Mobile, fintech e IA
+          <div className="flex items-center justify-between gap-4 font-mono text-xs">
+            <Link href="/" className="text-emerald-300/85 hover:underline">
+              ← souzarodrigo.com.br
+            </Link>
+            <div className="flex items-center gap-4 text-zinc-400">
+              <Link href="/en" className="hover:text-zinc-100">EN</Link>
+              <a href="/cv/pt" className="hover:text-zinc-100">CV (PDF)</a>
+            </div>
           </div>
-          <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-zinc-50 sm:text-5xl">
-            Engenharia sênior sob demanda, com escopo escrito e <span className="font-serif font-normal italic text-emerald-200">prazo combinado.</span>
+
+          <div className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-300/85">
+            Consultoria técnica · Mobile, fintech e IA
+          </div>
+          <h1 className="text-4xl font-semibold leading-[1.06] tracking-tight text-zinc-50 sm:text-5xl">
+            Diagnóstico e arquitetura sênior, com <span className="font-serif font-normal italic text-emerald-200">escopo fechado.</span>
           </h1>
-          <p className="max-w-2xl text-lg leading-relaxed text-zinc-400">
-            Trabalho por conta própria em mobile (iOS, Flutter, React Native), backend e fintech. Você me conta o problema e eu volto com uma proposta simples: o que entrego, em quanto tempo e por quanto.
+          <p className="max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            Além da atuação em times de engenharia de produto, realizo consultorias pontuais em arquitetura mobile (iOS, Flutter, React Native), SDKs B2B2C e adoção de agentes de IA sob testes — sempre mediante disponibilidade de agenda.
           </p>
           <a
             href={MAIL}
-            className="inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-zinc-950 transition active:scale-95"
+            className="inline-flex rounded-full bg-zinc-50 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-white active:scale-[0.98]"
           >
-            Marcar uma conversa de 30 minutos
+            Conversar sobre escopo
           </a>
         </header>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-zinc-50">O que eu faço</h2>
+          <h2 className="text-2xl font-semibold text-zinc-50">Onde posso ajudar</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {ofertas.map((o) => (
-              <article key={o.nome} className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0b0b0e] p-5 transition hover:border-emerald-300/30">
+              <article key={o.nome} className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0b0b0e] p-5 transition-colors hover:border-emerald-400/30">
                 <h3 className="font-serif text-2xl italic text-zinc-50">{o.nome}</h3>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-300/70">{o.para}</p>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-300/80">{o.para}</p>
                 <p className="text-sm leading-relaxed text-zinc-300">{o.texto}</p>
-                <p className="mt-auto border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-500">
-                  <span className="text-zinc-400">Você recebe: </span>
+                <p className="mt-auto border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-400">
+                  <span className="text-zinc-200">Entrega: </span>
                   {o.entrega}
                 </p>
               </article>
@@ -100,10 +106,10 @@ export default function Consultoria() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-zinc-50">Como eu trabalho</h2>
+          <h2 className="text-2xl font-semibold text-zinc-50">Formato de trabalho</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {combinados.map(([t, d]) => (
-              <li key={t} className="rounded-2xl border border-white/10 p-4">
+              <li key={t} className="rounded-2xl border border-white/10 bg-[#0b0b0e] p-4">
                 <div className="text-sm font-semibold text-zinc-100">{t}</div>
                 <div className="mt-1 text-sm leading-relaxed text-zinc-400">{d}</div>
               </li>
@@ -112,27 +118,23 @@ export default function Consultoria() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-zinc-50">Por que eu</h2>
+          <h2 className="text-2xl font-semibold text-zinc-50">Histórico em produção</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             {provas.map(([n, t]) => (
-              <div key={n} className="space-y-1 rounded-2xl border border-white/10 p-4">
+              <div key={n} className="space-y-1.5 rounded-2xl border border-white/10 bg-[#0b0b0e] p-4">
                 <div className="font-serif text-2xl italic text-emerald-200">{n}</div>
-                <div className="text-sm leading-relaxed text-zinc-400">{t}</div>
+                <div className="text-sm leading-relaxed text-zinc-300">{t}</div>
               </div>
             ))}
           </div>
-          <p className="text-sm text-zinc-500">
-            Também construí o{" "}
-            <a className="text-emerald-300 hover:underline" href="https://kernos.com.br" target="_blank" rel="noopener noreferrer">
-              Kernos
-            </a>
-            , um sistema de estoque no celular para distribuidoras.
-          </p>
         </section>
 
-        <footer className="flex flex-wrap gap-5 border-t border-white/10 pt-6 text-sm text-zinc-500">
+        <footer className="flex flex-wrap gap-5 border-t border-white/10 pt-6 font-mono text-xs text-zinc-400">
           <a className="hover:text-emerald-300" href={MAIL}>
             souza.rodrigo61@gmail.com
+          </a>
+          <a className="hover:text-emerald-300" href="https://github.com/SouzaRodrigo61" target="_blank" rel="noopener noreferrer">
+            GitHub
           </a>
           <a className="hover:text-emerald-300" href="https://www.linkedin.com/in/souzarodrigo61" target="_blank" rel="noopener noreferrer">
             LinkedIn
