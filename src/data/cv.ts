@@ -1,4 +1,4 @@
-// Fonte única do CV — editar aqui e fazer deploy regenera /cv/pt e /cv/en.
+// Dados estruturados de perfil profissional (PT e EN) — sem telefone ou endereço residencial.
 
 export interface CvExperience {
   role: string

@@ -52,9 +52,9 @@ const architectures: SystemArchitecture[] = [
     steps: [
       {
         step: "01",
-        title: "Base UIKit Existente",
+        title: "Base UIKit existente",
         tech: "Storyboard / XIB · MVC",
-        description: "Manutenção e evolução dos fluxos de apostas, resultados e histórico sobre a base nativa do app, com compatibilidade contínua de iOS e Xcode.",
+        description: "Manutenção e evolução dos fluxos de apostas, resultados e histórico sobre a base nativa, com compatibilidade contínua de iOS e Xcode.",
         stage: "Core app",
       },
       {
@@ -66,14 +66,14 @@ const architectures: SystemArchitecture[] = [
       },
       {
         step: "03",
-        title: "Marketplace & Persistência",
+        title: "Marketplace e persistência",
         tech: "Core Data · APIs de pagamento",
         description: "Compra de bolões e combos com persistência local em Core Data e sincronização centralizada de horário com o servidor.",
         stage: "Dados locais",
       },
       {
         step: "04",
-        title: "Acessibilidade & Releases",
+        title: "Acessibilidade e releases",
         tech: "VoiceOver · Apple Wallet · Git Flow",
         description: "Conformidade com diretrizes da App Store, integração nativa com Apple Wallet e releases via Xcode Archive em time de 4 devs iOS.",
         stage: "Produção",
@@ -99,28 +99,28 @@ const architectures: SystemArchitecture[] = [
     steps: [
       {
         step: "01",
-        title: "Ingestão de Arquivos",
+        title: "Ingestão de arquivos",
         tech: "Spring Batch",
         description: "Leitura e saneamento paralelo dos arquivos massivos de transações enviados pelas bandeiras credenciadoras.",
         stage: "Batch 20 GB",
       },
       {
         step: "02",
-        title: "Motor de Validação",
+        title: "Motor de validação",
         tech: "Java Quarkus",
         description: "Cálculo e conferência das regras de taxas de intercâmbio por modalidade e emissor, reduzindo a janela de 50 min para 5 min.",
         stage: "-90% tempo",
       },
       {
         step: "03",
-        title: "Ponte com Legado BB 3.0",
+        title: "Ponte com legado BB 3.0",
         tech: "APIs COBOL Online",
         description: "Integração híbrida com os serviços de liquidação no mainframe segundo o padrão interno do banco, permitindo migração gradual.",
         stage: "Híbrido",
       },
       {
         step: "04",
-        title: "Auditoria & Operação",
+        title: "Auditoria e operação",
         tech: "Angular 8 · K8s · ElasticSearch",
         description: "Painéis de conferência integrados a Quarkus e COBOL, orquestrados em Docker/Kubernetes (Rancher) com logs no ElasticSearch.",
         stage: "Observabilidade",
@@ -146,28 +146,28 @@ const architectures: SystemArchitecture[] = [
     steps: [
       {
         step: "01",
-        title: "App de Caixa e Cartão QR",
+        title: "App de caixa e cartão QR",
         tech: "Flutter 3.31+",
         description: "Operação direta no smartphone dos operadores com leitura de QR Code e fluxo enxuto pensado para fila e rede instável.",
         stage: "Mobile POS",
       },
       {
         step: "02",
-        title: "API Assíncrona",
+        title: "API assíncrona",
         tech: "Rust · Axum / Salvo",
         description: "Validação de saldo, regras de venda e controle transacional sob picos concentrados em poucas horas de evento.",
         stage: "Backend Rust",
       },
       {
         step: "03",
-        title: "Persistência Transacional",
+        title: "Persistência transacional",
         tech: "PostgreSQL · Supabase",
         description: "Transações ACID com modelagem indexada e pool ajustado para garantir consistência de saldo em múltiplos pontos de venda.",
         stage: "ACID",
       },
       {
         step: "04",
-        title: "Painel & Infraestrutura",
+        title: "Painel e infraestrutura",
         tech: "Svelte 5 · Coolify · VPS",
         description: "Acompanhamento operacional em tempo real para organizadores, com deploy automatizado em VPS no Brasil via Coolify e Docker.",
         stage: "Operação",
@@ -185,16 +185,15 @@ export function ArchitectureSimulator() {
   return (
     <div ref={sectionRef} className="space-y-8">
       <div className="flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <div className="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-emerald-300/85">
-            04 · Arquitetura em produção
-          </div>
-          <h2 className="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.06] tracking-tight text-zinc-50">
-            Topologias <span className="font-serif font-normal italic text-emerald-200">reais de sistema</span>
+        <div className="space-y-2">
+          <h2 className="text-balance text-[clamp(1.85rem,3.4vw,2.65rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-zinc-50">
+            Topologias em produção
           </h2>
+          <p className="text-[15px] text-zinc-400">
+            Alterne entre arquiteturas reais para inspecionar camadas, decisões técnicas e trade-offs.
+          </p>
         </div>
 
-        {/* Seletor de arquitetura */}
         <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#0b0b0e] p-1">
           {architectures.map((arch) => {
             const isActive = arch.id === activeArchId
@@ -204,9 +203,9 @@ export function ArchitectureSimulator() {
                 type="button"
                 data-arch-tab={arch.id}
                 onClick={() => setActiveArchId(arch.id)}
-                className={`flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-xs transition-colors ${
+                className={`flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors ${
                   isActive
-                    ? "bg-zinc-800 font-semibold text-zinc-50"
+                    ? "bg-zinc-800 text-zinc-50"
                     : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
                 }`}
               >
@@ -218,12 +217,11 @@ export function ArchitectureSimulator() {
         </div>
       </div>
 
-      <div className="rounded-3xl border border-white/10 bg-[#0b0b0e] p-6 md:p-8 space-y-8">
-        {/* Monólito 3D (Conceito B) + síntese da arquitetura ativa */}
+      <div className="space-y-8 rounded-3xl border border-white/10 bg-[#0b0b0e] p-6 md:p-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-3 lg:col-span-5">
             <ArchitectureMonolithStage activeArchId={activeArchId} sectionRef={sectionRef} />
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[11px] text-zinc-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-zinc-400">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 {LAYER_LABELS.map((label, idx) => {
                   const focused = idx === activeArch.activeLayerIndex
@@ -262,10 +260,10 @@ export function ArchitectureSimulator() {
                   <div className={`font-mono text-xs ${activeArch.accentClass}`}>
                     {activeArch.tag}
                   </div>
-                  <h3 className="text-xl font-bold text-zinc-50 md:text-2xl">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-zinc-50 md:text-2xl">
                     {activeArch.title}
                   </h3>
-                  <p className="text-sm text-zinc-400">
+                  <p className="text-[15px] text-zinc-400">
                     {activeArch.subtitle}
                   </p>
                 </div>
@@ -274,15 +272,17 @@ export function ArchitectureSimulator() {
                   {activeArch.metrics.map((m) => (
                     <div
                       key={m.label}
-                      className="rounded-2xl border border-white/10 bg-[#050507] px-4 py-3"
+                      className="rounded-2xl border border-white/10 bg-[#050507] px-4 py-3.5"
                     >
-                      <div className="font-mono text-sm font-bold text-zinc-100">{m.value}</div>
-                      <div className="mt-0.5 font-mono text-[11px] text-zinc-400">{m.label}</div>
+                      <div className="text-base font-semibold tracking-[-0.02em] tabular-nums text-zinc-100">
+                        {m.value}
+                      </div>
+                      <div className="mt-0.5 text-xs text-zinc-400">{m.label}</div>
                     </div>
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#050507] px-5 py-4 text-sm leading-relaxed text-zinc-300">
+                <div className="rounded-2xl border border-white/10 bg-[#050507] px-5 py-4 text-[15px] leading-relaxed text-zinc-300">
                   {activeArch.summary}
                 </div>
               </motion.div>
@@ -290,7 +290,6 @@ export function ArchitectureSimulator() {
           </div>
         </div>
 
-        {/* Fluxo de camadas */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`${activeArch.id}-steps`}
@@ -314,9 +313,11 @@ export function ArchitectureSimulator() {
                       {step.stage}
                     </span>
                   </div>
-                  <div className="text-sm font-semibold text-zinc-100">{step.title}</div>
+                  <div className="text-[15px] font-semibold tracking-[-0.015em] text-zinc-100">
+                    {step.title}
+                  </div>
                   <div className={`font-mono text-xs ${activeArch.accentClass}`}>{step.tech}</div>
-                  <p className="text-xs leading-relaxed text-zinc-400">
+                  <p className="text-sm leading-relaxed text-zinc-400">
                     {step.description}
                   </p>
                 </div>

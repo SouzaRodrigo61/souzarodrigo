@@ -51,43 +51,50 @@ export default function ClearingModuleCanvas({ heroRef, onReady }: ClearingModul
     const height = Math.max(host.clientHeight, 360)
 
     const renderer = createStudioRenderer(canvas, width, height)
+    renderer.toneMappingExposure = 1.18
     const envRT = createStudioEnvironment(renderer)
     const brushedTex = createBrushedMetalTexture()
 
     const scene = new Scene()
     scene.environment = envRT.texture
 
-    // 85mm-equivalent narrow FOV with comfortable framing margin for full telescoping range
+    // 85mm-equivalent architectural product framing
     const camera = new PerspectiveCamera(24, width / height, 0.1, 40)
-    camera.position.set(2.55, 1.35, 7.25)
-    camera.lookAt(0, 0, 0.1)
+    camera.position.set(2.55, 1.35, 7.15)
+    camera.lookAt(0, 0, 0.12)
 
-    // Controlled dark-studio lighting rig matching approved concept art
-    const ambient = new AmbientLight(0x181c24, 0.55)
+    // Sculpted dark-studio lighting rig for crisp CNC cutout against #050507
+    const ambient = new AmbientLight(0x222733, 0.72)
     scene.add(ambient)
 
-    const keyLight = new DirectionalLight(0xf4f6fa, 2.55)
-    keyLight.position.set(-3.8, 4.6, 3.6)
+    // Strong cool-neutral top-left key igniting the 45-degree chamfer & brushed metal sheen
+    const keyLight = new DirectionalLight(0xf8fafc, 3.45)
+    keyLight.position.set(-4.2, 5.0, 3.8)
     scene.add(keyLight)
 
-    // Emerald grazing rim light along the right brushed CNC flank
-    const emeraldRim = new SpotLight(0x10b981, 7.5, 18, Math.PI * 0.36, 0.68, 1.35)
-    emeraldRim.position.set(4.2, 1.2, 0.85)
+    // Dedicated left-edge architectural rim separating the dark block cleanly from #050507
+    const leftEdgeRim = new DirectionalLight(0xcbd5e1, 1.95)
+    leftEdgeRim.position.set(-5.2, 0.9, -1.6)
+    scene.add(leftEdgeRim)
+
+    // Controlled emerald grazing spot light across the right brushed aluminum flank
+    const emeraldRim = new SpotLight(0x10b981, 11.5, 18, Math.PI * 0.38, 0.65, 1.25)
+    emeraldRim.position.set(4.1, 1.25, 1.05)
     emeraldRim.target.position.set(0, 0, 0)
     scene.add(emeraldRim)
     scene.add(emeraldRim.target)
 
-    // Crisp front-left specular fill so the 3 nested smoked glass edges gleam cleanly
-    const glassFill = new DirectionalLight(0xe2e8f0, 1.25)
-    glassFill.position.set(-1.6, 1.6, 5.2)
+    // Crisp front-left specular fill so the 3 nested smoked glass blades read unmistakably
+    const glassFill = new DirectionalLight(0xe2e8f0, 1.65)
+    glassFill.position.set(-1.5, 1.8, 5.4)
     scene.add(glassFill)
 
-    const backRim = new DirectionalLight(0x94a3b8, 0.8)
-    backRim.position.set(0.4, 3.2, -3.5)
+    const backRim = new DirectionalLight(0x94a3b8, 1.15)
+    backRim.position.set(0.6, 3.4, -3.6)
     scene.add(backRim)
 
     const root = new Group()
-    const baseRotY = -0.06
+    const baseRotY = -0.08
     const baseRotX = 0.02
     root.rotation.set(baseRotX, baseRotY, 0)
     scene.add(root)
@@ -103,51 +110,56 @@ export default function ClearingModuleCanvas({ heroRef, onReady }: ClearingModul
         const model = gltf.scene
 
         const housingMat = new MeshPhysicalMaterial({
-          color: new Color("#171a22"),
+          color: new Color("#232833"),
           metalness: 0.88,
-          roughness: 0.35,
+          roughness: 0.31,
           roughnessMap: brushedTex,
           bumpMap: brushedTex,
-          bumpScale: 0.004,
-          clearcoat: 0.1,
-          clearcoatRoughness: 0.28,
-          envMapIntensity: 0.65,
+          bumpScale: 0.0075,
+          clearcoat: 0.14,
+          clearcoatRoughness: 0.24,
+          envMapIntensity: 0.95,
         })
 
         const cavityMat = new MeshStandardMaterial({
-          color: new Color("#06070a"),
+          color: new Color("#07090d"),
           metalness: 0.35,
-          roughness: 0.68,
-          envMapIntensity: 0.18,
+          roughness: 0.66,
+          envMapIntensity: 0.22,
         })
 
         filletMat = new MeshStandardMaterial({
           color: new Color("#10b981"),
-          metalness: 0.48,
-          roughness: 0.22,
+          metalness: 0.45,
+          roughness: 0.2,
           emissive: new Color("#10b981"),
-          emissiveIntensity: 0.58,
-          envMapIntensity: 0.85,
+          emissiveIntensity: 0.65,
+          envMapIntensity: 0.95,
         })
 
-        // Single-pass smoked optical glass: crisp dark reflections & reliable across all GPUs
         const glassMat = new MeshPhysicalMaterial({
-          color: new Color("#11171e"),
-          metalness: 0.12,
-          roughness: 0.09,
-          opacity: 0.72,
+          color: new Color("#151d26"),
+          metalness: 0.14,
+          roughness: 0.08,
+          opacity: 0.74,
           transparent: true,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.06,
-          reflectivity: 0.95,
-          envMapIntensity: 1.55,
+          clearcoatRoughness: 0.05,
+          reflectivity: 0.96,
+          envMapIntensity: 1.75,
           depthWrite: false,
         })
 
         const edgeLineMat = new LineBasicMaterial({
-          color: new Color("#cbd5e1"),
+          color: new Color("#e2e8f0"),
           transparent: true,
-          opacity: 0.34,
+          opacity: 0.44,
+        })
+
+        const housingEdgeMat = new LineBasicMaterial({
+          color: new Color("#94a3b8"),
+          transparent: true,
+          opacity: 0.14,
         })
 
         model.traverse((child) => {
@@ -155,6 +167,8 @@ export default function ClearingModuleCanvas({ heroRef, onReady }: ClearingModul
           const n = child.name
           if (n === "Housing" || n === "Cube") {
             child.material = housingMat
+            const chamferEdges = new EdgesGeometry(child.geometry, 32)
+            child.add(new LineSegments(chamferEdges, housingEdgeMat))
           } else if (n === "CavityBack") {
             child.material = cavityMat
           } else if (n === "EmeraldFillet") {
@@ -163,11 +177,10 @@ export default function ClearingModuleCanvas({ heroRef, onReady }: ClearingModul
             child.material = glassMat
             child.renderOrder = n === "Blade_1" ? 1 : n === "Blade_2" ? 2 : 3
             const edges = new EdgesGeometry(child.geometry, 26)
-            const wire = new LineSegments(edges, edgeLineMat)
-            child.add(wire)
+            child.add(new LineSegments(edges, edgeLineMat))
 
             const idx = n === "Blade_1" ? 1 : n === "Blade_2" ? 2 : 3
-            const travel = idx === 1 ? 0.14 : idx === 2 ? 0.3 : 0.48
+            const travel = idx === 1 ? 0.16 : idx === 2 ? 0.34 : 0.54
             blades.push({ obj: child, baseZ: child.position.z, travel })
           }
         })
@@ -177,11 +190,10 @@ export default function ClearingModuleCanvas({ heroRef, onReady }: ClearingModul
       },
       undefined,
       () => {
-        // Static WebP fallback remains visible seamlessly
+        // Static WebP fallback stays visible cleanly
       }
     )
 
-    // Scroll-to-gesture (0..1 across upper Hero scroll, damped, ZERO scroll-jacking)
     const state = {
       scrollTarget: 0,
       scrollCurrent: 0,
@@ -194,8 +206,8 @@ export default function ClearingModuleCanvas({ heroRef, onReady }: ClearingModul
     const readScrollProgress = () => {
       const targetEl = heroRef.current || host
       const rect = targetEl.getBoundingClientRect()
-      // Completes smoothly across the first ~340px while the module is still framed in viewport
-      const span = Math.max(rect.height * 0.4, 320)
+      // Synced to the gentle sticky desktop travel (~380px) so 0->100% unfolds cleanly in view
+      const span = Math.max(rect.height * 0.34, 340)
       state.scrollTarget = clamp01(-rect.top / span)
     }
 
@@ -271,21 +283,18 @@ export default function ClearingModuleCanvas({ heroRef, onReady }: ClearingModul
 
       const p = state.scrollCurrent
 
-      // Editorial turn from 3/4 view toward slight open-blade reveal as user scrolls
       root.rotation.y = baseRotY - p * 0.22 + state.curPtrX * maxParallaxRad
       root.rotation.x = baseRotX - p * 0.07 + state.curPtrY * maxParallaxRad * 0.6
-      root.position.y = p * 0.06
+      root.position.y = p * 0.05
 
-      // 3 concentric smoked glass blades telescope smoothly forward along +Z
       for (const b of blades) {
         b.obj.position.z = b.baseZ + p * b.travel
       }
 
-      // Satin emerald fillet intensifies gently as blades slide out
       if (filletMat) {
-        filletMat.emissiveIntensity = 0.56 + p * 0.85
+        filletMat.emissiveIntensity = 0.62 + p * 0.9
       }
-      emeraldRim.intensity = 7.2 + p * 3.0
+      emeraldRim.intensity = 11.2 + p * 3.8
 
       renderer.render(scene, camera)
       rafId = requestAnimationFrame(tick)
