@@ -86,7 +86,7 @@ const personJsonLd = {
     addressCountry: "BR",
   },
   sameAs: [
-    "https://github.com/souzaRodrigo61",
+    "https://github.com/SouzaRodrigo61",
     "https://www.linkedin.com/in/souzarodrigo61",
   ],
   knowsAbout: [

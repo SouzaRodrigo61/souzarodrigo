@@ -44,18 +44,18 @@ const CONTACTS = [
   "Brasília, DF, Brasil",
   "souza.rodrigo61@gmail.com",
   "linkedin.com/in/souzarodrigo61",
-  "github.com/souzaRodrigo61",
+  "github.com/SouzaRodrigo61",
   "souzarodrigo.com.br",
 ]
 
 export const cv: Record<"pt" | "en", CvData> = {
   pt: {
     name: "Rodrigo Santos de Souza",
-    title: "Senior Full-Stack Engineer — Mobile, Web & Backend | Fintech & Engenharia AI-first",
+    title: "Senior iOS & Full-Stack Engineer — Mobile, Backend & Fintech | Engenharia AI-first",
     location: "Brasília, DF, Brasil",
     contacts: CONTACTS,
     summary:
-      "Engenheiro sênior com 10+ anos entregando apps e backends de missão crítica em Caixa, Banco do Brasil, PagSeguro e fintechs: do funil de crédito digital com biometria antifraude a R$ 2M+ em pagamentos cashless. Full-stack: mobile nativo (iOS/Swift, mais projetos pessoais em Kotlin/Android) e multiplataforma (Flutter, React Native), web com React e backends em Java, Node.js e Rust. Trabalho AI-first: agentes de IA (Claude Code, Codex, Grok Build, OpenCode e subagentes) no fluxo diário de desenvolvimento e autor de ferramentas open source que reduzem o custo de contexto desses agentes (codemode-cli, RTK).",
+      "Engenheiro sênior com 10+ anos entregando aplicativos móveis e backends de missão crítica em Caixa (4–5M de usuários), Banco do Brasil (-90% em batch de 20 GB), PagSeguro e fintechs (SDK parceiro para folha de 200 mil funcionários; R$ 2M+ em pagamentos cashless). Full-stack em mobile nativo (iOS/Swift, Kotlin/Android) e multiplataforma (Flutter, React Native), web com React/Next.js e backends em Rust, Java, Node.js e .NET Core. Fluxo de engenharia AI-first com especificação, verificação independente e testes automatizados.",
     sections: {
       experience: "Experiência Profissional",
       projects: "Projetos e Open Source",
@@ -65,24 +65,26 @@ export const cv: Record<"pt" | "en", CvData> = {
     },
     experiences: [
       {
-        role: "Desenvolvedor Full-Stack Mobile",
+        role: "Senior Full-Stack Mobile Developer",
         company: "Vale Consignado (fintech de crédito consignado) — via Smart System até 08/2026; internalizado em 09/2026",
         period: "02/2026 – presente",
         bullets: [
           "Construí do zero o funil de crédito consignado CLT no app Flutter: simulação, biometria/documentoscopia antifraude, OTP, assinatura eletrônica e desembolso, com retomada de jornada interrompida.",
           "Consolidei a orquestração da Home (múltiplos pollers e cubits) em arquitetura única com BLoC + restartable(), eliminando condições de corrida e bugs de produção (tela branca, polling concorrente).",
-          "Desenvolvi o SDK white-label para parceiros (modelo B2B2C) em React Native e em Flutter, com a mesma solução nas duas stacks: publicação npm com Trusted Publishing (OIDC), criptografia de CPF ponta a ponta (RSA-OAEP + HMAC-SHA256) e kill switch remoto por feature flag.",
+          "Desenvolvi o SDK white-label para parceiros (modelo B2B2C, incluindo app parceiro com folha de 200 mil funcionários) em React Native e em Flutter: publicação npm com Trusted Publishing (OIDC), criptografia de CPF ponta a ponta (RSA-OAEP + HMAC-SHA256) e kill switch remoto por feature flag.",
           "Implementei observabilidade com Datadog (RUM + Logs) em Flutter e React Native, com 100% de cobertura de testes nos módulos críticos de telemetria, cache e feature flags.",
-          "Contribuí no microsserviço .NET de decisão de crédito (elegibilidade por parceiro, descriptografia RSA e hash HMAC para lookup seguro) e no deep linking universal do webapp Next.js.",
+          "Contribuí no microsserviço .NET Core de decisão de crédito (elegibilidade por parceiro, descriptografia RSA e hash HMAC para lookup seguro) e no deep linking universal do webapp Next.js.",
         ],
       },
       {
-        role: "iOS Developer",
+        role: "Senior iOS Developer",
         company: "Qintess — Loterias Caixa (Caixa Econômica Federal)",
         period: "10/2022 – 12/2025",
         bullets: [
-          "Desenvolvi o aplicativo iOS das Loterias Caixa, usado por milhões de usuários, em Swift 5.5+ (Storyboard/XIB, MVC), em time de 4 desenvolvedores com git flow.",
-          "Implementei acessibilidade VoiceOver e integração com Apple Wallet, garantindo conformidade com as diretrizes da Apple.",
+          "Atuei por 3+ anos no aplicativo oficial iOS das Loterias Caixa (4–5 milhões de usuários ativos, com picos sazonais como a Mega da Virada), evoluindo estabilidade, performance e compatibilidade de versões iOS/Xcode.",
+          "Mantive e evoluí a base UIKit em Swift 5.5+ (até Swift 6) com Storyboard/XIB e MVC, estruturando novas funcionalidades — Apostas Favoritas e Marketplace de bolões e combos — em MVVM + Combine, UICollectionView com Diffable Data Sources e Core Data.",
+          "Implementei acessibilidade VoiceOver e integração nativa com Apple Wallet, garantindo conformidade contínua com as diretrizes de privacidade e revisão da App Store.",
+          "Coordenei entregas em Git Flow para o time de 4 desenvolvedores iOS e gerenciei builds e releases via Xcode Archive.",
         ],
       },
       {
@@ -90,7 +92,7 @@ export const cv: Record<"pt" | "en", CvData> = {
         company: "Invillia — PagSeguro",
         period: "12/2021 – 09/2022",
         bullets: [
-          "Desenvolvi a plataforma de saque-aniversário FGTS no ecossistema PagSeguro (Swift, SwiftUI, Flutter Method Channel), com feature toggles e CI/CD no Bitrise.",
+          "Desenvolvi a plataforma de saque-aniversário FGTS no ecossistema PagSeguro (Swift, XIB/ViewCode, SwiftUI e integração Flutter via Method Channel), com feature toggles e CI/CD no Bitrise.",
         ],
       },
       {
@@ -98,7 +100,15 @@ export const cv: Record<"pt" | "en", CvData> = {
         company: "Vizir — Natura & Co",
         period: "04/2021 – 12/2021",
         bullets: [
-          "Desenvolvi Natura Pay e Natura FVN em projeto híbrido iOS nativo + React Native (iOS Native Modules), com backend Node.js/TypeScript na AWS.",
+          "Desenvolvi Natura Pay e Natura FVN em projeto híbrido iOS nativo (ViewCode/Swift) + React Native (iOS Native Modules), com backend Node.js/TypeScript na AWS e observabilidade com Elasticsearch.",
+        ],
+      },
+      {
+        role: "Analista de Sistemas",
+        company: "Qintess — Polícia Federal",
+        period: "11/2020 – 03/2021",
+        bullets: [
+          "Atuei na sustentação e evolução de sistemas legados críticos da Polícia Federal em Java 6–8, garantindo continuidade operacional e correção de incidentes em produção.",
         ],
       },
       {
@@ -106,7 +116,7 @@ export const cv: Record<"pt" | "en", CvData> = {
         company: "Connectis — Banco do Brasil",
         period: "10/2019 – 11/2020",
         bullets: [
-          "Migrei o sistema de validação de taxas de intercâmbio das bandeiras (Visa, Mastercard, Elo) do mainframe COBOL para arquitetura híbrida com Java Quarkus, Spring Batch e Angular 8 na plataforma 3.0 do BB.",
+          "Migrei o processamento em lote de 20 GB da validação de taxas de intercâmbio (Visa, Mastercard, Elo) do mainframe COBOL para arquitetura híbrida com Java Quarkus, Spring Batch e Angular 8 na plataforma 3.0 do BB, reduzindo o tempo de execução de 50 min para 5 min (-90%).",
         ],
       },
       {
@@ -114,7 +124,7 @@ export const cv: Record<"pt" | "en", CvData> = {
         company: "Cast Group — Banco do Brasil",
         period: "08/2018 – 11/2019",
         bullets: [
-          "Desenvolvi o projeto Blockchain SBP (Sistema Brasileiro de Poderes) com Hyperledger Fabric, Node.js e OpenShift, além de sustentação de rotinas mainframe (COBOL/Natural).",
+          "Desenvolvi o projeto Blockchain SBP (Sistema Brasileiro de Poderes) com Hyperledger Fabric, Node.js, CouchDB e OpenShift, além de sustentação de rotinas mainframe (COBOL/Natural/JCL).",
         ],
       },
       {
@@ -128,33 +138,33 @@ export const cv: Record<"pt" | "en", CvData> = {
     ],
     projects: [
       {
-        name: "codemode-cli — Open source",
+        name: "SwiftDataTCA — Open source (82 stars · 11 forks)",
         description:
-          "Binário Rust de programmatic tool calling para agentes de IA: um script Rhai sandboxed substitui N tool-calls por 1, sem MCP e sem processo residente. Medido em tarefa real: 6 -> 1 (83%). Em uso real: 279 execuções, 3.813 tool-calls evitadas (68% das rodadas colapsam 3+ primitivas).",
-        link: "github.com/SouzaRodrigo61/codemode-cli",
-      },
-      {
-        name: "rtk — Open source (fork público)",
-        description:
-          "Proxy CLI que comprime output de shell antes de entrar no contexto do agente; filtros também embutidos in-process no codemode-cli. Em produção: 17,8 mil comandos, 91% de redução de output.",
-        link: "github.com/SouzaRodrigo61/rtk",
+          "Referência e sample pioneiro integrando SwiftData (WWDC 2023) com The Composable Architecture (TCA) para apps iOS modernos, construído junto à comunidade Point-Free.",
+        link: "github.com/SouzaRodrigo61/SwiftDataTCA",
       },
       {
         name: "DivinaPay (Divina Cashless) — Sócio Desenvolvedor (encerrada em 2025)",
         description:
-          "Plataforma de pagamentos cashless para eventos: app Flutter, backend Rust (Axum/Salvo) e PostgreSQL. Processou R$ 2M+ em transações em 30+ eventos, com picos elevados de usuários simultâneos.",
+          "Plataforma de pagamentos cashless para eventos: app Flutter, backend Rust (Axum/Salvo), PostgreSQL e painel Svelte 5. Processou R$ 2M+ em transações em 30+ eventos sob picos elevados de concorrência.",
         link: "divinapay.com",
       },
       {
         name: "Kernos — WMS no celular para distribuidoras",
         description:
-          "Produto próprio: WMS sem coletor, via celular, com WhatsApp e IA, para distribuidoras de Brasília/DF. Backend em Rust (Axum, Postgres multi-tenant) e webapp React.",
+          "Produto próprio: WMS sem coletor, no celular da equipe, para distribuidoras de Brasília/DF. Backend em Rust (Axum, PostgreSQL multi-tenant com isolamento testado), webapp React e integração MCP.",
         link: "kernos.com.br",
+      },
+      {
+        name: "codemode-cli & rtk — Open source (tooling para agentes de IA)",
+        description:
+          "Binários Rust usados no fluxo diário: codemode-cli colapsa N tool-calls em 1 script Rhai sandboxed (3.813 tool-calls evitadas em 279 execuções); rtk comprime output de shell antes do contexto (91% de redução em 17,8 mil comandos).",
+        link: "github.com/SouzaRodrigo61/codemode-cli",
       },
       {
         name: "Sistema de gestão de campanhas — Desenvolvedor (trabalho voluntário)",
         description:
-          "Plataforma de campanhas e gestão financeira em Next.js + Rust com arquitetura multi-tenant, mantida como serviço voluntário; redução de 100% do custo fixo de cloud (USD 16 -> USD 0) e migração para VPS autogerenciada.",
+          "Plataforma multi-tenant de campanhas e gestão financeira evoluída de Flutter para Next.js + Rust (Axum, PostgreSQL), com isolamento por organização e deploy automatizado em VPS própria no Brasil via Coolify.",
       },
     ],
     education: [
@@ -170,21 +180,21 @@ export const cv: Record<"pt" | "en", CvData> = {
       },
     ],
     skills: [
-      { group: "Engenharia AI-first", items: "Claude Code, Codex, Grok Build e OpenCode no fluxo diário, subagentes, MCP, programmatic tool calling, orquestração de agentes, sandboxing, redução de contexto, ferramentas próprias (codemode-cli, RTK)" },
-      { group: "Mobile", items: "Swift, SwiftUI, Combine, UIKit, TCA, Flutter, Dart, BLoC, React Native, Kotlin/Android (projetos pessoais)" },
-      { group: "Web", items: "React, Next.js, TypeScript, Tailwind CSS" },
-      { group: "Backend", items: "Rust (Axum/Salvo), Node.js, Java (Spring, Quarkus), PostgreSQL, MongoDB, Supabase, .NET Core (atuação recente)" },
-      { group: "Infra & Qualidade", items: "Docker, Kubernetes, GitHub Actions, Bitrise, Datadog (RUM/Logs), OpenFeature, Maestro e2e, testes unitários" },
+      { group: "Mobile", items: "Swift, UIKit, SwiftUI, Combine, Core Data, TCA, Flutter, Dart, BLoC, React Native, Kotlin/Android" },
+      { group: "Backend", items: "Rust (Axum/Salvo), Java (Quarkus, Spring Batch), Node.js, .NET Core, PostgreSQL, MongoDB, Supabase" },
+      { group: "Web", items: "React, Next.js, TypeScript, Angular, Tailwind CSS" },
+      { group: "Infra & Qualidade", items: "Docker, Kubernetes, GitHub Actions, Bitrise, Coolify, Datadog (RUM/Logs), OpenFeature, Maestro e2e, testes automatizados" },
+      { group: "Engenharia AI-first", items: "Claude Code, Codex, Grok Build, OpenCode, orquestração de subagentes, MCP, programmatic tool calling, sandboxing, redução de contexto (codemode-cli, RTK)" },
     ],
     languages: ["Português (nativo)", "Inglês (intermediário)"],
   },
   en: {
     name: "Rodrigo Santos de Souza",
-    title: "Senior Full-Stack Engineer — Mobile, Web & Backend | Fintech & AI-first Engineering",
+    title: "Senior iOS & Full-Stack Engineer — Mobile, Backend & Fintech | AI-first Engineering",
     location: "Brasília, Brazil",
     contacts: CONTACTS,
     summary:
-      "Senior engineer with 10+ years shipping mission-critical apps and backends at Caixa, Banco do Brasil, PagSeguro and fintechs: from a digital credit funnel with anti-fraud biometrics to R$ 2M+ (BRL) in cashless payments. Full-stack: native mobile (iOS/Swift, plus personal Kotlin/Android projects) and cross-platform (Flutter, React Native), React on the web and Java, Node.js and Rust backends. AI-first workflow: AI agents (Claude Code, Codex, Grok Build, OpenCode and subagents) in daily development, and author of open-source tools that cut the context cost of those agents (codemode-cli, RTK).",
+      "Senior engineer with 10+ years shipping mission-critical mobile apps and backends at Caixa (4–5M users), Banco do Brasil (-90% on a 20 GB batch migration), PagSeguro and fintechs (partner SDK for a 200k-employee payroll; R$ 2M+ BRL in cashless payments). Full-stack across native mobile (iOS/Swift, Kotlin/Android), cross-platform (Flutter, React Native), React/Next.js web, and Rust, Java, Node.js and .NET Core backends. AI-first engineering workflow backed by specifications, independent verification and automated testing.",
     sections: {
       experience: "Professional Experience",
       projects: "Projects & Open Source",
@@ -194,24 +204,26 @@ export const cv: Record<"pt" | "en", CvData> = {
     },
     experiences: [
       {
-        role: "Full-Stack Mobile Developer",
+        role: "Senior Full-Stack Mobile Developer",
         company: "Vale Consignado (payroll-loan fintech) — via Smart System until 08/2026; hired in-house in 09/2026",
         period: "02/2026 – present",
         bullets: [
           "Built the payroll-loan credit funnel from scratch in the main Flutter app: simulation, anti-fraud biometrics/document verification, OTP, e-signature and disbursement, with interrupted-journey resumption.",
           "Consolidated home-screen orchestration (multiple pollers and cubits) into a single BLoC + restartable() architecture, eliminating race conditions and production bugs (blank screen, concurrent polling).",
-          "Developed the white-label SDK for partners (B2B2C model) in both React Native and Flutter, delivering the same solution on both stacks: npm Trusted Publishing (OIDC), end-to-end document encryption (RSA-OAEP + HMAC-SHA256) and remote feature-flag kill switch.",
+          "Developed the white-label SDK for partners (B2B2C model, including a partner app serving a 200k-employee payroll) in both React Native and Flutter: npm Trusted Publishing (OIDC), end-to-end document encryption (RSA-OAEP + HMAC-SHA256) and remote feature-flag kill switch.",
           "Implemented observability with Datadog (RUM + Logs) across Flutter and React Native, with 100% test coverage in critical telemetry, cache and feature-flag modules.",
-          "Contributed to the .NET credit-decision microservice (per-partner eligibility, RSA decryption and HMAC hashing for secure lookup) and to universal deep linking in the Next.js web app.",
+          "Contributed to the .NET Core credit-decision microservice (per-partner eligibility, RSA decryption and HMAC hashing for secure lookup) and universal deep linking in the Next.js web app.",
         ],
       },
       {
-        role: "iOS Developer",
+        role: "Senior iOS Developer",
         company: "Qintess — Loterias Caixa (Caixa Econômica Federal, national lottery app)",
         period: "10/2022 – 12/2025",
         bullets: [
-          "Developed the official Caixa Lotteries iOS app, used by millions of users, in Swift 5.5+ (Storyboard/XIB, MVC), in a 4-developer team using git flow.",
-          "Implemented VoiceOver accessibility and Apple Wallet integration, ensuring compliance with Apple guidelines.",
+          "Worked for 3+ years on the official Caixa Lotteries iOS app (4–5 million active users, with major seasonal peaks such as Mega da Virada), driving stability, performance and continuous iOS/Xcode compatibility.",
+          "Maintained and evolved the Swift 5.5+ (up to Swift 6) UIKit codebase (Storyboard/XIB, MVC), building new features — Favorite Bets and Syndicate/Combo Marketplace — with MVVM + Combine, UICollectionView Diffable Data Sources and Core Data.",
+          "Implemented VoiceOver accessibility and native Apple Wallet integration, ensuring ongoing compliance with App Store privacy and review guidelines.",
+          "Coordinated Git Flow deliveries across a 4-developer iOS team and managed production releases via Xcode Archive.",
         ],
       },
       {
@@ -219,7 +231,7 @@ export const cv: Record<"pt" | "en", CvData> = {
         company: "Invillia — PagSeguro",
         period: "12/2021 – 09/2022",
         bullets: [
-          "Developed the FGTS anniversary-withdrawal platform in the PagSeguro ecosystem (Swift, SwiftUI, Flutter Method Channel), with feature toggles and CI/CD on Bitrise.",
+          "Developed the FGTS anniversary-withdrawal platform in the PagSeguro ecosystem (Swift, XIB/ViewCode, SwiftUI and Flutter Method Channel), with feature toggles and CI/CD on Bitrise.",
         ],
       },
       {
@@ -227,7 +239,15 @@ export const cv: Record<"pt" | "en", CvData> = {
         company: "Vizir — Natura & Co",
         period: "04/2021 – 12/2021",
         bullets: [
-          "Developed Natura Pay and Natura FVN in a hybrid native-iOS + React Native project (iOS Native Modules), with a Node.js/TypeScript backend on AWS.",
+          "Developed Natura Pay and Natura FVN in a hybrid native-iOS (ViewCode/Swift) + React Native project (iOS Native Modules), with a Node.js/TypeScript backend on AWS and Elasticsearch observability.",
+        ],
+      },
+      {
+        role: "Systems Analyst",
+        company: "Qintess — Brazilian Federal Police (Polícia Federal)",
+        period: "11/2020 – 03/2021",
+        bullets: [
+          "Maintained and evolved mission-critical legacy systems for the Brazilian Federal Police in Java 6–8, ensuring operational continuity and production incident resolution.",
         ],
       },
       {
@@ -235,7 +255,7 @@ export const cv: Record<"pt" | "en", CvData> = {
         company: "Connectis — Banco do Brasil",
         period: "10/2019 – 11/2020",
         bullets: [
-          "Migrated the card-network interchange-fee validation system (Visa, Mastercard, Elo) from COBOL mainframe to a hybrid architecture with Java Quarkus, Spring Batch and Angular 8 on BB's 3.0 platform.",
+          "Migrated a 20 GB card-network interchange-fee batch validation workload (Visa, Mastercard, Elo) from COBOL mainframe to a hybrid Java Quarkus, Spring Batch and Angular 8 architecture on BB's 3.0 platform, cutting processing time from 50 min to 5 min (-90%).",
         ],
       },
       {
@@ -243,7 +263,7 @@ export const cv: Record<"pt" | "en", CvData> = {
         company: "Cast Group — Banco do Brasil",
         period: "08/2018 – 11/2019",
         bullets: [
-          "Developed the SBP Blockchain project (Brazilian powers-of-attorney system) with Hyperledger Fabric, Node.js and OpenShift, plus mainframe maintenance (COBOL/Natural).",
+          "Developed the SBP Blockchain project (Brazilian powers-of-attorney system) with Hyperledger Fabric, Node.js, CouchDB and OpenShift, plus mainframe maintenance (COBOL/Natural/JCL).",
         ],
       },
       {
@@ -257,33 +277,33 @@ export const cv: Record<"pt" | "en", CvData> = {
     ],
     projects: [
       {
-        name: "codemode-cli — Open source",
+        name: "SwiftDataTCA — Open source (82 stars · 11 forks)",
         description:
-          "Rust binary for programmatic tool calling in AI agents: one sandboxed Rhai script replaces N tool calls, with no MCP and no resident process. Measured on a real task: 6 -> 1 (83%). In real use: 279 runs, 3,813 tool-calls avoided (68% of runs collapse 3+ primitives).",
-        link: "github.com/SouzaRodrigo61/codemode-cli",
-      },
-      {
-        name: "rtk — Open source (public fork)",
-        description:
-          "CLI proxy that compresses shell output before it enters the agent context; filters also embedded in-process in codemode-cli. In production: 17.8k commands, 91% output reduction.",
-        link: "github.com/SouzaRodrigo61/rtk",
+          "Early reference architecture and sample integrating SwiftData (WWDC 2023) with The Composable Architecture (TCA) for modern iOS apps, built with the Point-Free community.",
+        link: "github.com/SouzaRodrigo61/SwiftDataTCA",
       },
       {
         name: "DivinaPay (Divina Cashless) — Founding Developer (wound down in 2025)",
         description:
-          "Cashless payments platform for live events: Flutter app, Rust backend (Axum/Salvo) and PostgreSQL. Processed R$ 2M+ (BRL) across 30+ events with high concurrent-user peaks.",
+          "Cashless payments platform for live events: Flutter app, Rust backend (Axum/Salvo), PostgreSQL and Svelte 5 operational dashboard. Processed R$ 2M+ (BRL) across 30+ events under high concurrency peaks.",
         link: "divinapay.com",
       },
       {
         name: "Kernos — Mobile WMS for distributors",
         description:
-          "Own product: handheld-free WMS on the phone, with WhatsApp and AI, for distributors in Brasília, Brazil. Rust backend (Axum, multi-tenant Postgres) and React webapp.",
+          "Own product: handheld-free mobile WMS for distributors in Brasília, Brazil. Rust backend (Axum, multi-tenant PostgreSQL with integration-tested isolation), React webapp and MCP integration.",
         link: "kernos.com.br",
+      },
+      {
+        name: "codemode-cli & rtk — Open source (AI agent tooling)",
+        description:
+          "Rust binaries used daily: codemode-cli collapses N tool calls into 1 sandboxed Rhai script (3,813 tool calls avoided across 279 runs); rtk compresses shell output before context ingestion (91% reduction across 17.8k commands).",
+        link: "github.com/SouzaRodrigo61/codemode-cli",
       },
       {
         name: "Campaign management system — Developer (volunteer work)",
         description:
-          "Campaign and financial-management platform in Next.js + Rust with multi-tenant architecture, maintained as volunteer work; cut fixed cloud costs by 100% (USD 16 -> USD 0) and migrated to self-managed VPS infrastructure.",
+          "Multi-tenant campaign and financial-management platform evolved from Flutter to Next.js + Rust (Axum, PostgreSQL), with strict per-organization isolation and automated deployment on a self-managed VPS in Brazil via Coolify.",
       },
     ],
     education: [
@@ -299,11 +319,11 @@ export const cv: Record<"pt" | "en", CvData> = {
       },
     ],
     skills: [
-      { group: "AI-first Engineering", items: "Claude Code, Codex, Grok Build and OpenCode in the daily workflow, sub-agents, MCP, programmatic tool calling, agent orchestration, sandboxing, context reduction, own tooling (codemode-cli, RTK)" },
-      { group: "Mobile", items: "Swift, SwiftUI, Combine, UIKit, TCA, Flutter, Dart, BLoC, React Native, Kotlin/Android (personal projects)" },
-      { group: "Web", items: "React, Next.js, TypeScript, Tailwind CSS" },
-      { group: "Backend", items: "Rust (Axum/Salvo), Node.js, Java (Spring, Quarkus), PostgreSQL, MongoDB, Supabase, .NET Core (recent)" },
-      { group: "Infra & Quality", items: "Docker, Kubernetes, GitHub Actions, Bitrise, Datadog (RUM/Logs), OpenFeature, Maestro e2e, unit testing" },
+      { group: "Mobile", items: "Swift, UIKit, SwiftUI, Combine, Core Data, TCA, Flutter, Dart, BLoC, React Native, Kotlin/Android" },
+      { group: "Backend", items: "Rust (Axum/Salvo), Java (Quarkus, Spring Batch), Node.js, .NET Core, PostgreSQL, MongoDB, Supabase" },
+      { group: "Web", items: "React, Next.js, TypeScript, Angular, Tailwind CSS" },
+      { group: "Infra & Quality", items: "Docker, Kubernetes, GitHub Actions, Bitrise, Coolify, Datadog (RUM/Logs), OpenFeature, Maestro e2e, automated testing" },
+      { group: "AI-first Engineering", items: "Claude Code, Codex, Grok Build, OpenCode, sub-agent orchestration, MCP, programmatic tool calling, sandboxing, context reduction (codemode-cli, RTK)" },
     ],
     languages: ["Portuguese (native)", "English (intermediate)"],
   },

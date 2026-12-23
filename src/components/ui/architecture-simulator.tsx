@@ -6,27 +6,22 @@ import {
   IconDeviceMobile,
   IconServer,
   IconBuildingBank,
-  IconCpu,
-  IconBolt,
-  IconDatabase,
-  IconCheck,
-  IconArrowRight,
-  IconSparkles,
-  IconActivity
 } from "@tabler/icons-react"
 
 type SystemArchitecture = {
   id: string
+  tabLabel: string
   title: string
   subtitle: string
   icon: React.ReactNode
   tag: string
   metrics: { label: string; value: string }[]
   steps: {
+    step: string
     title: string
     tech: string
     description: string
-    latency: string
+    stage: string
   }[]
   summary: string
 }
@@ -34,121 +29,136 @@ type SystemArchitecture = {
 const architectures: SystemArchitecture[] = [
   {
     id: "ios-loterias",
-    title: "Loterias Caixa iOS Architecture",
-    subtitle: "Mobile Reativo de Grande Porte (Milhões de Usuários)",
-    icon: <IconDeviceMobile className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
-    tag: "iOS • Swift 5.5 • Combine",
+    tabLabel: "Loterias Caixa",
+    title: "Loterias Caixa — App iOS",
+    subtitle: "Evolução contínua de base UIKit em produção (3+ anos)",
+    icon: <IconDeviceMobile className="w-4 h-4 text-emerald-400" />,
+    tag: "Swift 5.5+ · UIKit (Storyboard/XIB) · MVC + MVVM/Combine",
     metrics: [
-      { label: "Taxa de Atualização", value: "120 FPS" },
-      { label: "Arquitetura", value: "MVVM + Combine" },
-      { label: "Acessibilidade", value: "100% VoiceOver" }
+      { label: "Base ativa", value: "4–5M usuários" },
+      { label: "Arquitetura", value: "MVC → MVVM" },
+      { label: "Plataforma", value: "VoiceOver + Wallet" },
     ],
     steps: [
       {
-        title: "1. Entrada de Dados Reativa",
-        tech: "Combine Publishers",
-        description: "Streams de eventos assíncronos desacoplados da main thread.",
-        latency: "< 2ms"
+        step: "01",
+        title: "Base UIKit Existente",
+        tech: "Storyboard / XIB · MVC",
+        description: "Manutenção e evolução dos fluxos de apostas, resultados e histórico sobre a base nativa do app, com compatibilidade contínua de iOS e Xcode.",
+        stage: "Core app",
       },
       {
-        title: "2. Sincronização de Estado",
-        tech: "Diffable Data Sources",
-        description: "Cálculo diferencial em background eliminando qualquer jank ou stutter.",
-        latency: "< 8ms"
+        step: "02",
+        title: "Apostas Favoritas",
+        tech: "MVVM + Combine · Diffable DS",
+        description: "Nova feature com fluxo reativo em Combine e UICollectionView Diffable Data Sources para layouts dinâmicos por modalidade.",
+        stage: "Feature reativa",
       },
       {
-        title: "3. Cache & Persistência Local",
-        tech: "Core Data & UserDefaults",
-        description: "Armazenamento offline-first com controle de ciclo de vida do iOS.",
-        latency: "< 5ms"
+        step: "03",
+        title: "Marketplace & Persistência",
+        tech: "Core Data · APIs de pagamento",
+        description: "Compra de bolões e combos com persistência local em Core Data e sincronização centralizada de horário com o servidor.",
+        stage: "Dados locais",
       },
       {
-        title: "4. Renderização & Feedback Tátil",
-        tech: "UIKit / SwiftUI Views",
-        description: "Apresentação adaptativa para apostas e integração nativa com Apple Wallet.",
-        latency: "Instant"
-      }
+        step: "04",
+        title: "Acessibilidade & Releases",
+        tech: "VoiceOver · Apple Wallet · Git Flow",
+        description: "Conformidade com diretrizes da App Store, integração nativa com Apple Wallet e releases via Xcode Archive em time de 4 devs iOS.",
+        stage: "Produção",
+      },
     ],
-    summary: "Arquitetura desenhada para garantir máxima estabilidade e conformidade estrita com padrões de acessibilidade e ciclo de vida Apple."
-  },
-  {
-    id: "rust-divinapay",
-    title: "DivinaPay High-Throughput Engine",
-    subtitle: "Processamento de Eventos e Pagamentos Cashless",
-    icon: <IconServer className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
-    tag: "Rust • Axum • PostgreSQL",
-    metrics: [
-      { label: "Volume Processado", value: "R$ 2M+" },
-      { label: "Latência Média", value: "0.8 ms" },
-      { label: "Concorrência", value: "Zero Lock" }
-    ],
-    steps: [
-      {
-        title: "1. Ingestão de Transações POS",
-        tech: "Axum Async Router",
-        description: "Recebimento de requisições concorrentes de dezenas de maquininhas simultâneas.",
-        latency: "0.2ms"
-      },
-      {
-        title: "2. Validação de Saldo & Regras",
-        tech: "Rust Memory-Safe Core",
-        description: "Checagem de limites, tokens criptografados e integridade de saldo em memória.",
-        latency: "0.3ms"
-      },
-      {
-        title: "3. Persistência Relacional",
-        tech: "PostgreSQL & Supabase",
-        description: "Transações ACID em lote com pool de conexões otimizado.",
-        latency: "1.2ms"
-      },
-      {
-        title: "4. Broadcast em Tempo Real",
-        tech: "WebSockets / Svelte 5",
-        description: "Atualização instantânea dos dashboards operacionais dos organizadores de eventos.",
-        latency: "15ms"
-      }
-    ],
-    summary: "Infraestrutura escalada em VPS com Coolify que substituiu custos de cloud caros por eficiência pura em Rust com zero idle memory."
+    summary: "Base UIKit mantida em MVC onde faz sentido, evoluindo novas features (Apostas Favoritas e Marketplace) para MVVM + Combine sob picos como a Mega da Virada.",
   },
   {
     id: "bb-interchange",
-    title: "Banco do Brasil Interchange Clearing",
-    subtitle: "Modernização Mainframe COBOL → Quarkus Cloud",
-    icon: <IconBuildingBank className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
-    tag: "Java Quarkus • Spring Batch • K8s",
+    tabLabel: "Banco do Brasil",
+    title: "Banco do Brasil — Taxas de Intercâmbio",
+    subtitle: "Modernização de carga batch de 20 GB (COBOL → Quarkus)",
+    icon: <IconBuildingBank className="w-4 h-4 text-amber-400" />,
+    tag: "Java Quarkus · Spring Batch · COBOL · Angular 8",
     metrics: [
-      { label: "Bandeiras Validadas", value: "Visa / Master / Elo" },
-      { label: "Processamento", value: "Em Lote & Online" },
-      { label: "Ambiente", value: "OpenShift / K8s" }
+      { label: "Volume batch", value: "20 GB" },
+      { label: "Tempo de execução", value: "50 → 5 min (-90%)" },
+      { label: "Bandeiras", value: "Visa / Master / Elo" },
     ],
     steps: [
       {
-        title: "1. Recepção de Arquivos de Bandeiras",
-        tech: "Spring Batch Ingest",
-        description: "Parsing e saneamento de arquivos massivos de transações das credenciadoras.",
-        latency: "Batch stream"
+        step: "01",
+        title: "Ingestão de Arquivos",
+        tech: "Spring Batch",
+        description: "Leitura e saneamento paralelo dos arquivos massivos de transações enviados pelas bandeiras credenciadoras.",
+        stage: "Batch 20 GB",
       },
       {
-        title: "2. Motor de Regras de Intercâmbio",
-        tech: "Quarkus Microservices",
-        description: "Cálculo exato de taxas de intercâmbio (interchange fees) por modalidade e emissor.",
-        latency: "< 1.5ms/tx"
+        step: "02",
+        title: "Motor de Validação",
+        tech: "Java Quarkus",
+        description: "Cálculo e conferência das regras de taxas de intercâmbio por modalidade e emissor, reduzindo a janela de 50 min para 5 min.",
+        stage: "-90% tempo",
       },
       {
-        title: "3. Integração com Core Bancário 3.0",
-        tech: "COBOL Online APIs / BB 3.0",
-        description: "Conexão híbrida e segura com os sistemas legados de liquidação do Banco do Brasil.",
-        latency: "Auditada"
+        step: "03",
+        title: "Ponte com Legado BB 3.0",
+        tech: "APIs COBOL Online",
+        description: "Integração híbrida com os serviços de liquidação no mainframe segundo o padrão interno do banco, permitindo migração gradual.",
+        stage: "Híbrido",
       },
       {
-        title: "4. Monitoramento & Conciliação",
-        tech: "Angular & ElasticSearch",
-        description: "Painel de auditoria e auditoria contábil de divergências em tempo real.",
-        latency: "Real-time"
-      }
+        step: "04",
+        title: "Auditoria & Operação",
+        tech: "Angular 8 · K8s · ElasticSearch",
+        description: "Painéis de conferência integrados a Quarkus e COBOL, orquestrados em Docker/Kubernetes (Rancher) com logs no ElasticSearch.",
+        stage: "Observabilidade",
+      },
     ],
-    summary: "Ponte arquitetural pioneira entre a robustez histórica do mainframe e a agilidade escalável de microsserviços em containers."
-  }
+    summary: "Migração gradual sem ruptura: convivência entre mainframe COBOL e microsserviços Quarkus/Spring Batch com ganho mensurável de 90% no tempo de processamento.",
+  },
+  {
+    id: "rust-divinapay",
+    tabLabel: "DivinaPay",
+    title: "DivinaPay — Motor Cashless em Eventos",
+    subtitle: "Pagamentos em eventos presenciais sob picos de concorrência",
+    icon: <IconServer className="w-4 h-4 text-cyan-400" />,
+    tag: "Rust (Axum/Salvo) · Flutter · PostgreSQL · Svelte 5",
+    metrics: [
+      { label: "Volume processado", value: "R$ 2M+" },
+      { label: "Operação real", value: "30+ eventos" },
+      { label: "Stack", value: "Flutter + Rust" },
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "App de Caixa e Cartão QR",
+        tech: "Flutter 3.31+",
+        description: "Operação direta no smartphone dos operadores com leitura de QR Code e fluxo enxuto pensado para fila e rede instável.",
+        stage: "Mobile POS",
+      },
+      {
+        step: "02",
+        title: "API Assíncrona",
+        tech: "Rust · Axum / Salvo",
+        description: "Validação de saldo, regras de venda e controle transacional sob picos concentrados em poucas horas de evento.",
+        stage: "Backend Rust",
+      },
+      {
+        step: "03",
+        title: "Persistência Transacional",
+        tech: "PostgreSQL · Supabase",
+        description: "Transações ACID com modelagem indexada e pool ajustado para garantir consistência de saldo em múltiplos pontos de venda.",
+        stage: "ACID",
+      },
+      {
+        step: "04",
+        title: "Painel & Infraestrutura",
+        tech: "Svelte 5 · Coolify · VPS",
+        description: "Acompanhamento operacional em tempo real para organizadores, com deploy automatizado em VPS no Brasil via Coolify e Docker.",
+        stage: "Operação",
+      },
+    ],
+    summary: "Arquitetura própria em Rust e Flutter construída ponta a ponta e validada em mais de 30 eventos presenciais (encerrada em 2025).",
+  },
 ]
 
 export function ArchitectureSimulator() {
@@ -156,135 +166,109 @@ export function ArchitectureSimulator() {
   const activeArch = architectures.find((a) => a.id === activeArchId) || architectures[0]
 
   return (
-    <div className="rounded-3xl p-1.5 ring-1 ring-black/10 dark:ring-white/10 bg-black/[0.03] dark:bg-white/[0.02] shadow-2xl card-bezel overflow-hidden">
-      <div className="rounded-[calc(1.5rem-0.375rem)] bg-white/90 dark:bg-zinc-900/90 border border-black/10 dark:border-white/5 p-6 md:p-8 space-y-8">
-        
-        {/* Header & Mode Switcher */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/10 dark:border-white/5">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
-              <IconActivity className="w-4 h-4 animate-pulse" />
-              <span>Simulador Interativo de Topologia</span>
-            </div>
-            <h3 className="text-xl md:text-2xl font-bold text-zinc-950 dark:text-zinc-50">
-              Engenharia de Sistemas em Ação
-            </h3>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">
-              Selecione uma arquitetura de produção para inspecionar os pipelines e métricas.
-            </p>
+    <div className="space-y-8">
+      <div className="flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <div className="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-emerald-300/85">
+            04 · Arquitetura em produção
           </div>
-
-          {/* Architecture Switcher Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-white/80 dark:bg-zinc-950/80 border border-black/10 dark:border-white/5">
-            {architectures.map((arch) => {
-              const isActive = arch.id === activeArchId
-              return (
-                <button
-                  key={arch.id}
-                  onClick={() => setActiveArchId(arch.id)}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-md border border-black/10 dark:border-white/10 font-semibold"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900"
-                  }`}
-                >
-                  <span className="scale-90">{arch.icon}</span>
-                  <span className="hidden sm:inline">{arch.title.split(" ")[0]}</span>
-                  <span className="sm:hidden">{arch.title.split(" ")[0]}</span>
-                </button>
-              )
-            })}
-          </div>
+          <h2 className="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.06] tracking-tight text-zinc-50">
+            Topologias <span className="font-serif font-normal italic text-emerald-200">reais de sistema</span>
+          </h2>
         </div>
 
-        {/* Selected Architecture Content */}
+        {/* Seletor de arquitetura */}
+        <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#0b0b0e] p-1">
+          {architectures.map((arch) => {
+            const isActive = arch.id === activeArchId
+            return (
+              <button
+                key={arch.id}
+                type="button"
+                onClick={() => setActiveArchId(arch.id)}
+                className={`flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-xs transition-colors ${
+                  isActive
+                    ? "bg-zinc-800 font-semibold text-zinc-50"
+                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
+                }`}
+              >
+                {arch.icon}
+                <span>{arch.tabLabel}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="rounded-3xl border border-white/10 bg-[#0b0b0e] p-6 md:p-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeArch.id}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
             className="space-y-8"
           >
-            {/* Top Overview & Metric Row */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-200/80 dark:bg-zinc-800/80 border border-black/10 dark:border-white/5 text-xs font-mono text-emerald-600 dark:text-emerald-400">
+            {/* Cabeçalho + métricas sem overflow em mobile */}
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
+              <div className="space-y-2">
+                <div className="font-mono text-xs text-emerald-300/85">
                   {activeArch.tag}
                 </div>
-                <h4 className="text-xl md:text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                <h3 className="text-xl font-bold text-zinc-50 md:text-2xl">
                   {activeArch.title}
-                </h4>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                </h3>
+                <p className="text-sm text-zinc-400">
                   {activeArch.subtitle}
                 </p>
               </div>
 
-              {/* Metrics Pill Grid */}
-              <div className="grid grid-cols-3 gap-3">
-                {activeArch.metrics.map((m, idx) => (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:min-w-[420px]">
+                {activeArch.metrics.map((m) => (
                   <div
-                    key={idx}
-                    className="p-3 rounded-2xl bg-white/70 dark:bg-zinc-950/70 border border-black/10 dark:border-white/5 text-center"
+                    key={m.label}
+                    className="rounded-2xl border border-white/10 bg-[#050507] px-4 py-3"
                   >
-                    <div className="text-sm md:text-base font-bold text-zinc-900 dark:text-zinc-100 font-mono">{m.value}</div>
-                    <div className="text-[10px] text-zinc-500 font-mono mt-0.5">{m.label}</div>
+                    <div className="font-mono text-sm font-bold text-zinc-100">{m.value}</div>
+                    <div className="mt-0.5 font-mono text-[11px] text-zinc-400">{m.label}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Interactive Pipeline Steps */}
-            <div className="space-y-3">
-              <div className="text-xs font-mono text-zinc-600 dark:text-zinc-400 flex items-center justify-between">
-                <span>Fluxo de Execução do Pipeline</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">End-to-End Trace</span>
-              </div>
-
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {activeArch.steps.map((step, idx) => (
-                  <div
-                    key={idx}
-                    className="relative group p-4 rounded-2xl bg-zinc-100/80 dark:bg-zinc-950/60 border border-black/10 dark:border-white/5 hover:border-black/15 dark:hover:border-white/15 transition-all flex flex-col justify-between space-y-3"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-                          {step.title}
-                        </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/5">
-                          {step.latency}
-                        </span>
-                      </div>
-                      <div className="text-xs font-bold text-zinc-800 dark:text-zinc-200">{step.tech}</div>
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                        {step.description}
-                      </p>
+            {/* Fluxo de camadas */}
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {activeArch.steps.map((step) => (
+                <div
+                  key={step.step}
+                  className="flex flex-col justify-between space-y-3 rounded-2xl border border-white/10 bg-[#050507] p-4"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-emerald-300">
+                        {step.step}
+                      </span>
+                      <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+                        {step.stage}
+                      </span>
                     </div>
-
-                    <div className="pt-2 border-t border-black/10 dark:border-white/5 flex items-center gap-1.5 text-[10px] font-mono text-zinc-500">
-                      <IconCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-500" />
-                      <span>Verificado em Produção</span>
-                    </div>
+                    <div className="text-sm font-semibold text-zinc-100">{step.title}</div>
+                    <div className="font-mono text-xs text-emerald-300/80">{step.tech}</div>
+                    <p className="text-xs leading-relaxed text-zinc-400">
+                      {step.description}
+                    </p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
 
-            {/* Architectural Summary Callout */}
-            <div className="p-4 rounded-2xl bg-white/80 dark:bg-zinc-950/80 border border-black/10 dark:border-white/5 flex items-center gap-3.5 text-xs text-zinc-700 dark:text-zinc-300">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                <IconSparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <p className="leading-relaxed font-mono text-[11px] md:text-xs">
-                {activeArch.summary}
-              </p>
+            {/* Síntese */}
+            <div className="rounded-2xl border border-white/10 bg-[#050507] px-5 py-4 text-sm leading-relaxed text-zinc-300">
+              {activeArch.summary}
             </div>
-
           </motion.div>
         </AnimatePresence>
-
       </div>
     </div>
   )
