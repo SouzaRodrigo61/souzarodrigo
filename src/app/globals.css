@@ -1,204 +1,54 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@plugin '../hero.ts';
-@source '../../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
-
-/* tema segue o sistema — sobrescreve o variant class-based do plugin HeroUI */
-@custom-variant dark {
-  @media (prefers-color-scheme: dark) {
-    @slot;
-  }
-  &:where(.force-dark, .force-dark *) {
-    @slot;
-  }
-}
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
-  --color-input: var(--input);
   --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --color-card-foreground: var(--card-foreground);
 }
 
 :root {
-  color-scheme: light;
-  --radius: 1rem;
-  --background: #fafafa;
-  --foreground: #18181b;
-  --card: #ffffff;
-  --card-foreground: #18181b;
-  --popover: #ffffff;
-  --popover-foreground: #18181b;
-  --primary: #059669;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #dc2626;
-  --border: rgba(0, 0, 0, 0.08);
-  --input: rgba(0, 0, 0, 0.12);
-  --ring: #059669;
-  --chart-1: #059669;
-  --chart-2: #0891b2;
-  --chart-3: #7c3aed;
-  --chart-4: #d97706;
-  --chart-5: #db2777;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #18181b;
-  --sidebar-primary: #059669;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f4f5;
-  --sidebar-accent-foreground: #18181b;
-  --sidebar-border: rgba(0, 0, 0, 0.08);
-  --sidebar-ring: #059669;
-}
-
-@media (prefers-color-scheme: dark) { :root {
   color-scheme: dark;
   --background: #09090b;
   --foreground: #fafafa;
-  --card: #121215;
+  --card: #111114;
   --card-foreground: #fafafa;
-  --popover: #121215;
-  --popover-foreground: #fafafa;
-  --primary: #10b981;
-  --primary-foreground: #022c22;
-  --secondary: #18181b;
-  --secondary-foreground: #fafafa;
   --muted: #18181b;
   --muted-foreground: #a1a1aa;
-  --accent: #18181b;
-  --accent-foreground: #fafafa;
-  --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #10b981;
-  --chart-1: #10b981;
-  --chart-2: #06b6d4;
-  --chart-3: #8b5cf6;
-  --chart-4: #f59e0b;
-  --chart-5: #ec4899;
-  --sidebar: #09090b;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #10b981;
-  --sidebar-primary-foreground: #022c22;
-  --sidebar-accent: #18181b;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: #10b981;
-} }
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* Custom visual ambient patterns */
-.noise-overlay {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
-.glow-pill {
-  box-shadow: 0 0 20px -5px rgba(5, 150, 105, 0.2);
-}
-
-.card-bezel {
-  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9), 0 8px 32px -8px rgba(24, 24, 27, 0.14);
-}
-
-@media (prefers-color-scheme: dark) {
-  .noise-overlay {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-  }
-  .glow-pill {
-    box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.25);
-  }
-  .card-bezel {
-    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.08), 0 8px 32px -8px rgba(0, 0, 0, 0.5);
-  }
+  --primary: #10b981;
+  --border: #27272a;
+  --ring: #34d399;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    background-color: #09090b;
+    color: #fafafa;
+    scroll-behavior: smooth;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: #09090b;
+    color: #fafafa;
+    overflow-x: clip;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
   }
 }
-
-/* Grão de filme (hero cinematográfico) */
-.film-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 0.9s steps(6) infinite;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .film-grain { animation: none; }
-}
-
-/* Home sempre escura (filme); o resto do site segue o sistema */
-.force-dark {
-  color-scheme: dark;
-  --background: #050507;
-  --foreground: #fafafa;
-  --card: #0b0b0e;
-  --muted-foreground: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.08);
-}
-
-.credits-track { animation: credits 48s linear infinite; }
-.credits-mask { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-@keyframes credits { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .credits-track { animation: none; flex-wrap: wrap; width: auto; }
-}
-.force-dark .card-bezel { box-shadow: none; }

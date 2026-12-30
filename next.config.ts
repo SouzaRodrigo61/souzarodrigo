@@ -1,19 +1,40 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  // Otimizações de performance
+  output: "standalone",
   poweredByHeader: false,
   compress: true,
-  
-  // Configurações de produção
   productionBrowserSourceMaps: false,
-  
+
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+
   async redirects() {
     return [
       {
-        source: '/pt',
-        destination: '/',
+        source: "/pt",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/projects/bob",
+        destination: "/projects/bob-gpu-procedural-fork",
+        permanent: true,
+      },
+      {
+        source: "/en/projects/bob",
+        destination: "/en/projects/bob-gpu-procedural-fork",
+        permanent: true,
+      },
+      {
+        source: "/projects/loterias-caixa",
+        destination: "/projects/loterias-caixa-ios",
+        permanent: true,
+      },
+      {
+        source: "/en/projects/loterias-caixa",
+        destination: "/en/projects/loterias-caixa-ios",
         permanent: true,
       },
     ];
@@ -22,29 +43,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/data/markdown/media/:path*',
+        source: "/images/bob/:path*",
         headers: [
           {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },
       {
-        source: '/data/projects.json',
+        source: "/data/markdown/media/:path*",
         headers: [
           {
-            key: 'Cache-Control',
-            value: 'public, max-age=3600, stale-while-revalidate=86400',
-          },
-        ],
-      },
-      {
-        source: '/data/markdown/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=3600, stale-while-revalidate=86400',
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },
