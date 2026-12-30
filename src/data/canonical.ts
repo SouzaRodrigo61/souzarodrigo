@@ -30,6 +30,7 @@ export type ProjectNature =
   | "personal"
   | "voluntary"
   | "open_source_original"
+  | "open_source_standalone"
   | "open_source_fork";
 export type CaseStudyGroup = "enterprise" | "product" | "systems";
 
@@ -163,13 +164,18 @@ export interface BobCuratedPr {
 }
 
 export interface BobForkDetail {
-  readonly forkRepoUrl: string;
+  readonly repoUrl: string;
+  readonly releaseTag: string;
+  readonly releaseUrl: string;
+  readonly ciRunUrl: string;
+  readonly historicalDevRepoUrl: string;
   readonly upstreamRepoUrl: string;
   readonly upstreamAuthor: string;
-  readonly forkHeadSha: string;
+  readonly headSha: string;
+  readonly renderCaptureCommitSha: string;
   readonly mergeBaseSha: string;
-  readonly forkExclusiveCommits: number;
-  readonly forkMergedPrs: number;
+  readonly commitsSinceBase: number;
+  readonly historicalDevPrs: number;
   readonly upstreamMergedPrs: 0;
   readonly upstreamClosedUnmergedPrs: number;
   readonly attributionNotice: LocalizedText;
@@ -217,7 +223,7 @@ export interface CaseStudy {
   readonly externalUrl?: string;
   readonly repositoryUrl?: string;
   readonly forkAttribution?: {
-    readonly isFork: true;
+    readonly isFork: boolean;
     readonly upstreamRepo: string;
     readonly upstreamUrl: string;
     readonly upstreamMergedPrs: 0;
@@ -335,46 +341,51 @@ export interface CanonicalProfile {
 export const SITE_URL = "https://souzarodrigo.com.br" as const;
 
 const BOB_FORK_DETAIL: BobForkDetail = {
-  forkRepoUrl: "https://github.com/SouzaRodrigo61/bob",
+  repoUrl: "https://github.com/SouzaRodrigo61/plumb",
+  releaseTag: "v0.1.0",
+  releaseUrl: "https://github.com/SouzaRodrigo61/plumb/releases/tag/v0.1.0",
+  ciRunUrl: "https://github.com/SouzaRodrigo61/plumb/actions/runs/52810211081",
+  historicalDevRepoUrl: "https://github.com/SouzaRodrigo61/bob",
   upstreamRepoUrl: "https://github.com/Bndrwe/bob",
   upstreamAuthor: "Andrew (Bndrwe)",
-  forkHeadSha: "f2533e7093d28288e549a016a86039252ee0041d",
+  headSha: "be986cbffbea585df18377878a2e75026d33b4e9",
+  renderCaptureCommitSha: "f2533e7093d28288e549a016a86039252ee0041d",
   mergeBaseSha: "689603988d84789473f795b675bbe93106859ee0",
-  forkExclusiveCommits: 141,
-  forkMergedPrs: 101,
+  commitsSinceBase: 150,
+  historicalDevPrs: 101,
   upstreamMergedPrs: 0,
   upstreamClosedUnmergedPrs: 10,
   attributionNotice: {
-    pt: "Fork técnico público de Bndrwe/bob (não sou o criador original do BOB). 141 commits exclusivos e 101 PRs integrados no fork SouzaRodrigo61/bob; 0 PRs integrados no upstream Bndrwe/bob (10 PRs abertos por engano contra o upstream foram fechados imediatamente).",
-    en: "Public technical fork of Bndrwe/bob (I am not the original creator of BOB). 141 fork-exclusive commits and 101 PRs merged into SouzaRodrigo61/bob; 0 PRs merged upstream into Bndrwe/bob (10 PRs opened against upstream by remote-default mistake were self-closed immediately).",
+    pt: "Repositório open-source independente sob licença MIT (SouzaRodrigo61/plumb v0.1.0, isFork: false), evoluído a partir de Bndrwe/bob (MIT, commit base 689603988d) com histórico Git completo, copyright original e arquivo NOTICE preservados. 150 commits próprios desde a base (incluindo os PRs históricos de desenvolvimento em SouzaRodrigo61/bob antes do lançamento standalone); 0 PRs integrados no upstream Bndrwe/bob.",
+    en: "Standalone public MIT open-source repository (SouzaRodrigo61/plumb v0.1.0, isFork: false), evolved from Bndrwe/bob (MIT, base commit 689603988d) with full Git history, original copyright, and NOTICE preserved. 150 commits ahead of base (including historical development PRs on SouzaRodrigo61/bob prior to the standalone release); 0 PRs merged upstream into Bndrwe/bob.",
   },
   captureEnvironment: {
     hardware: "Apple M4 Pro (16-core GPU, 24 GB unified memory)",
     os: "macOS 26.6.2 (Build 25G83)",
     slangcVersion: "2026.24.2",
     executedGpuBackend: "Apple Metal 4 (macOS)",
-    compileOnlyTargets: ["Vulkan SPIR-V (.spv)", "D3D12 HLSL SM 6.0 (.hlsl)"],
+    compileOnlyTargets: ["Vulkan SPIR-V 1.5 (.spv)", "D3D12 HLSL SM 6.0 (.hlsl)"],
     executionScopeNote: {
-      pt: "Shaders em fonte única Slang compilam com zero erros para Metal MSL/AIR, Vulkan SPIR-V e D3D12 HLSL SM 6.0 via slangc 2026.24.2. Execução e medição real em GPU foram validadas exclusivamente em Apple Metal (M4 Pro / macOS); não há hosts de execução Vulkan/D3D12 nem CI em Windows/Linux neste fork.",
-      en: "Single-source Slang shaders compile with zero errors to Metal MSL/AIR, Vulkan SPIR-V, and D3D12 HLSL SM 6.0 via slangc 2026.24.2. Real GPU runtime execution and profiling were validated exclusively on Apple Metal (M4 Pro / macOS); no Vulkan/D3D12 runtime hosts or Windows/Linux CI exist in this fork.",
+      pt: "Shaders em fonte única Slang compilam com zero erros para Metal MSL/AIR, Vulkan SPIR-V 1.5 e D3D12 HLSL SM 6.0 via slangc 2026.24.2 (verificado no CI CPU-only do GitHub Actions em Ubuntu). Execução e medição real em GPU permanecem validadas exclusivamente em Apple Metal (M4 Pro / macOS); não há hosts de execução Vulkan/D3D12 neste release.",
+      en: "Single-source Slang shaders compile with zero errors to Metal MSL/AIR, Vulkan SPIR-V 1.5, and D3D12 HLSL SM 6.0 via slangc 2026.24.2 (verified in Ubuntu CPU-only GitHub Actions CI). Real GPU runtime execution and profiling remain validated exclusively on Apple Metal (M4 Pro / macOS); no Vulkan/D3D12 runtime hosts exist in this release.",
     },
   },
   auditCaveats: [
     {
-      pt: "O pipeline GPU F_v4, o compilador .mat.pipe e os biomas residem em research/surface-poc/ (trilha isolada de P&D segundo .harness/architecture.toml), separados do binário principal .rt do BOB.",
-      en: "The F_v4 GPU pipeline, .mat.pipe compiler, and biome renderer live under research/surface-poc/ (an isolated R&D directory per .harness/architecture.toml), separate from BOB's core .rt binary.",
+      pt: "O pipeline GPU F_v4, o compilador .mat.pipe e os estudos de biomas/sub-bosque residem em research/surface-poc/ (separados do núcleo Rattle .rt herdado de Bndrwe/bob). Os estudos de biomas e geologia são PoCs experimentais de composição de materiais — o Plumb não se declara um motor de terreno geológico de produção.",
+      en: "The F_v4 GPU pipeline, .mat.pipe compiler, and biome/understory studies live under research/surface-poc/ (separate from the inherited Bndrwe/bob Rattle .rt core). Biome and geological studies are experimental material-composition PoCs — Plumb does not claim to be a production geological terrain engine.",
     },
     {
-      pt: "Sem execuções de GitHub Actions no fork (o workflow upstream release.yml foi mantido congelado); a verificação ocorre localmente via suítes Python/Metal, .githooks/pre-push e harness-kit.",
-      en: "Zero GitHub Actions CI runs on the fork (upstream release.yml kept frozen); verification runs locally via Python/Metal test suites, .githooks/pre-push, and harness-kit.",
+      pt: "Escopo do CI (plumb CPU CI, run 52810211081 verde no commit be986cbffb): roda em ubuntu-latest (CPU-only, Python 3.12 + slangc 2026.24.2) validando ./plumb CLI, .mat.pipe, blend_to_slang, invariantes PBR CPU shader-sharedlib (organic_skin_pores e avian_podotheca), compilação multi-API de forest_understory.slang e arch-guard/hygiene. Execução real em GPU e benchmarks continuam sendo Apple Metal-only no M4 Pro (sem runners GPU Vulkan/D3D12).",
+      en: "CI scope (plumb CPU CI, green run 52810211081 at commit be986cbffb): runs on ubuntu-latest (CPU-only, Python 3.12 + slangc 2026.24.2) verifying ./plumb CLI, .mat.pipe, blend_to_slang, CPU shader-sharedlib PBR invariants (organic_skin_pores & avian_podotheca), cross-API compilation of forest_understory.slang, and arch-guard/hygiene checks. Actual GPU runtime and hardware benchmarks remain Apple Metal-only on M4 Pro (no Vulkan/D3D12 GPU runners).",
     },
     {
-      pt: "Duas regressões reais documentadas no HEAD f2533e7093: forest_bench.py (PR #87) falha na compilação Slang após PR #100 alterar eval_prop_surface de 16 para 17 argumentos; e harness-kit arch-guard sinaliza 28 arquivos em research/surface-poc/materials/ contra o teto de 25.",
-      en: "Two live regressions documented at HEAD f2533e7093: forest_bench.py (PR #87) fails Slang compilation after PR #100 extended eval_prop_surface from 16 to 17 args; and harness-kit arch-guard flags 28 files in research/surface-poc/materials/ against the 25-file cap.",
+      pt: "As 2 regressões anteriormente abertas no commit f2533e7093 foram resolvidas no Plumb v0.1.0: (1) forest_understory.slang foi atualizado para os 17 argumentos de eval_prop_surface e compila limpo para Metal, SPIR-V e HLSL no CI verde; (2) research/surface-poc/materials/ passou no arch-guard com 25 arquivos diretos (dentro do teto de 25, com shaders aviários organizados em materials/avian/).",
+      en: "Both regressions previously open at commit f2533e7093 are resolved in Plumb v0.1.0: (1) forest_understory.slang now passes all 17 arguments to eval_prop_surface and compiles cleanly across Metal, SPIR-V, and HLSL in green CI; (2) research/surface-poc/materials/ passes arch-guard at 25 direct files (within the 25-file cap, with avian shaders organized under materials/avian/).",
     },
     {
-      pt: "Benchmarks sub-milissegundo em GPU apresentam variação térmica e de carga de ~10–23% entre execuções (por isso os valores reproduzidos no HEAD e os valores reportados em PRs são sempre exibidos separadamente).",
-      en: "Sub-millisecond GPU benchmarks show ~10–23% thermal and workstation-load variance between runs, so locally reproduced HEAD timings and PR-reported timings are always separated explicitly.",
+      pt: "Benchmarks sub-milissegundo em GPU apresentam variação térmica e de carga de ~10–23% entre execuções (por isso valores reproduzidos localmente no Apple M4 Pro e valores históricos de PR são sempre exibidos separadamente). Compatibilidade de exportação .usdz com Reality Composer Pro não foi testada e não é reivindicada.",
+      en: "Sub-millisecond GPU benchmarks show ~10–23% thermal and workstation-load variance between runs, so locally reproduced Apple M4 Pro timings and historical PR timings are always separated explicitly. USDZ compatibility with Reality Composer Pro has not been tested and is not claimed.",
     },
   ],
   pipelineStages: [
@@ -386,36 +397,36 @@ const BOB_FORK_DETAIL: BobForkDetail = {
         en: "Declarative Inputs (Zero Disk PNGs)",
       },
       summary: {
-        pt: "Receitas compactas .mat.pipe (<1 KB, catálogo com 37 receitas), grafos Blender/MaterialX (.mtlx) e estruturas binárias BiomeRecipe (304B) + GeologyProfile (48B).",
-        en: "Compact .mat.pipe recipes (<1 KB, 37-recipe catalog), Blender/MaterialX (.mtlx) node graphs, and binary BiomeRecipe (304B) + GeologyProfile (48B) layouts.",
+        pt: "Receitas compactas .mat.pipe (<1 KB, 57 receitas no catálogo e 31 arquétipos Slang com DSL orgânica multi-zona zones(...)), grafos Blender/MaterialX (.mtlx) e estruturas binárias BiomeRecipe (304B) + GeologyProfile (48B).",
+        en: "Compact .mat.pipe recipes (<1 KB, 57 catalog recipes and 31 Slang archetypes with multi-zone organic zones(...) DSL), Blender/MaterialX (.mtlx) node graphs, and binary BiomeRecipe (304B) + GeologyProfile (48B) layouts.",
       },
-      artifacts: [".mat.pipe (37 recipes)", "Blender / MaterialX 1.38", "BiomeRecipe 304B + GeologyProfile 48B"],
+      artifacts: [".mat.pipe (57 recipes · 31 archetypes)", "Blender / MaterialX 1.38", "BiomeRecipe 304B + GeologyProfile 48B"],
     },
     {
       id: "compilers",
       order: 2,
       title: {
-        pt: "Compiladores & Transpiladores",
-        en: "Compilers & Transpilers",
+        pt: "Compiladores, Transpiladores & CLI ./plumb",
+        en: "Compilers, Transpilers & ./plumb CLI",
       },
       summary: {
-        pt: "mat_pipe.py gera MaterialDynamicContract JSON + wrappers Slang com deform_stamp.slang (ABI ContactStamp 48B); blend_to_slang.py transpila grafos via ordenação topológica de DAG com detecção de ciclos.",
-        en: "mat_pipe.py emits MaterialDynamicContract JSON + thin Slang wrappers paired with deform_stamp.slang (48B ContactStamp ABI); blend_to_slang.py transpiles graphs via topological DAG sorting with cycle detection.",
+        pt: "mat_pipe.py gera MaterialPhysicalProfile/MaterialDynamicContract JSON + wrappers Slang com deform_stamp.slang (ABI ContactStamp 48B); blend_to_slang.py transpila grafos via ordenação topológica de DAG; ./plumb unifica contract, validate, emit, render, cook e blend-to-slang.",
+        en: "mat_pipe.py emits MaterialPhysicalProfile/MaterialDynamicContract JSON + thin Slang wrappers paired with deform_stamp.slang (48B ContactStamp ABI); blend_to_slang.py transpiles graphs via topological DAG sorting; ./plumb wraps contract, validate, emit, render, cook, and blend-to-slang.",
       },
-      artifacts: ["mat_pipe.py", "blend_to_slang.py (482 LOC)", "deform_stamp.slang (48B ABI)"],
+      artifacts: ["./plumb CLI + mat_pipe.py", "blend_to_slang.py (482 LOC)", "deform_stamp.slang (48B ABI)"],
     },
     {
       id: "slang-targets",
       order: 3,
       title: {
-        pt: "Compilação Slang Multi-Alvo (slangc 2026.24.2)",
-        en: "Single-Source Slang Compilation (slangc 2026.24.2)",
+        pt: "Compilação Slang Multi-Alvo (slangc 2026.24.2 · CI CPU Verde)",
+        en: "Single-Source Slang Compilation (slangc 2026.24.2 · Green CPU CI)",
       },
       summary: {
-        pt: "Compilação limpa para Metal MSL/AIR/.metallib (executado em GPU no M4 Pro), Vulkan SPIR-V e D3D12 HLSL SM 6.0 (verificados apenas em compilação).",
-        en: "Zero-error compilation to Metal MSL/AIR/.metallib (executed on M4 Pro GPU), plus Vulkan SPIR-V and D3D12 HLSL SM 6.0 (compile-verified only).",
+        pt: "Compilação verificada no CI CPU-only (Ubuntu) para Metal MSL/AIR/.metallib (executado em GPU no M4 Pro), Vulkan SPIR-V 1.5 e D3D12 HLSL SM 6.0 (verificados apenas em compilação), além de CPU shader-sharedlib para invariantes PBR.",
+        en: "Compilation verified in Ubuntu CPU-only CI to Metal MSL/AIR/.metallib (executed on M4 Pro GPU), Vulkan SPIR-V 1.5 and D3D12 HLSL SM 6.0 (compile-verified only), plus CPU shader-sharedlib for deterministic PBR invariants.",
       },
-      artifacts: ["Metal MSL -> AIR -> .metallib (Executed)", "Vulkan SPIR-V (Compile-Only)", "D3D12 HLSL SM 6.0 (Compile-Only)"],
+      artifacts: ["Metal MSL -> AIR -> .metallib (Executed)", "Vulkan SPIR-V 1.5 (Compile-Only)", "D3D12 HLSL SM 6.0 (Compile-Only)"],
     },
     {
       id: "fv4-gpu",
@@ -425,8 +436,8 @@ const BOB_FORK_DETAIL: BobForkDetail = {
         en: "F_v4 Apple Metal GPU Pipeline (1080p)",
       },
       summary: {
-        pt: "BRDF LUT dual-lobe 64×64 RG16F (8 KB L1), compressor BC7 Mode 6 em GPU (10,67 MB @ 2048px), GeologyField + Triplanar Adaptativo (N.y < 0,65), Visibility Buffer 64-bit, compute tile shading 8×8 e ground_skirt_blend.",
-        en: "64×64 RG16F dual-lobe BRDF LUT (8 KB L1), GPU BC7 Mode 6 compressor (10.67 MB @ 2048px), GeologyField + Adaptive Triplanar (N.y < 0.65), 64-bit Visibility Buffer, 8×8 compute tile shading, and ground_skirt_blend.",
+        pt: "BRDF LUT dual-lobe 64×64 RG16F (8 KB L1), compressor BC7 Mode 6 em GPU (10,67 MB @ 2048px) com empacotamento .glb, GeologyField + Triplanar Adaptativo (N.y < 0,65), Visibility Buffer 64-bit, compute tile shading 8×8 e ground_skirt_blend.",
+        en: "64×64 RG16F dual-lobe BRDF LUT (8 KB L1), GPU BC7 Mode 6 compressor (10.67 MB @ 2048px) with .glb packaging, GeologyField + Adaptive Triplanar (N.y < 0.65), 64-bit Visibility Buffer, 8×8 compute tile shading, and ground_skirt_blend.",
       },
       artifacts: ["BRDF LUT 8 KB (0.254 ms)", "GPU BC7 Mode 6 (0.815 ms)", "64-bit VisBuffer + 8×8 Compute Tile"],
     },
@@ -602,32 +613,32 @@ const BOB_FORK_DETAIL: BobForkDetail = {
     {
       id: "closed-canopy-forest",
       metric: {
-        pt: "Floresta Densa 286 Árvores (PR #87 — Regressão no HEAD)",
-        en: "Closed-Canopy 286-Tree Forest (PR #87 — Regression at HEAD)",
+        pt: "Floresta Densa 286 Árvores (PR #87 — Corrigido no Plumb v0.1.0)",
+        en: "Closed-Canopy 286-Tree Forest (PR #87 — Fixed in Plumb v0.1.0)",
       },
       measuredStage: {
         pt: "286 árvores (122 visíveis), 735.242 tris visíveis, 46 draw calls, 160,49 MB VRAM",
         en: "286 trees (122 visible), 735,242 visible tris, 46 draw calls, 160.49 MB VRAM",
       },
       hardwareAndResolution: "Apple M4 Pro · Metal 4 · 1920×1080",
-      isRegression: true,
+      isRegression: false,
       beforeValue: {
         pt: "N/A (cena nova no PR #87)",
         en: "N/A (new benchmark scene in PR #87)",
       },
       beforeStatus: "REPORTED",
       afterValue: {
-        pt: "5,0008 ms média (P95 5,2515 ms) no PR #87 — Regressão no HEAD f2533e7093",
-        en: "5.0008 ms avg (P95 5.2515 ms) at PR #87 — Regression at HEAD f2533e7093",
+        pt: "5,0008 ms média (P95 5,2515 ms) no PR #87 · Compilação multi-API verde no Plumb v0.1.0",
+        en: "5.0008 ms avg (P95 5.2515 ms) in PR #87 · Cross-API compile green in Plumb v0.1.0",
       },
       afterStatus: "REPORTED",
       delta: {
-        pt: "Registro histórico do PR #87; requer ajuste de 1 argumento em forest_understory.slang",
-        en: "Historical PR #87 record only; requires 1-argument signature fix in forest_understory.slang",
+        pt: "Regressão 16→17 args resolvida em forest_understory.slang (CI CPU verde); tempo GPU é registro do PR #87",
+        en: "16→17 arg regression fixed in forest_understory.slang (green CPU CI); GPU timing remains PR #87 record",
       },
       caveats: {
-        pt: "Não reproduzido no HEAD porque PR #100 mudou eval_prop_surface de 16 para 17 argumentos sem atualizar forest_understory.slang:356.",
-        en: "Not reproducible at HEAD because PR #100 extended eval_prop_surface from 16 to 17 arguments without updating forest_understory.slang:356.",
+        pt: "A assinatura eval_prop_surface (17 argumentos) foi corrigida no Plumb v0.1.0 e validada para Metal, SPIR-V e HLSL no GitHub Actions (run 52810211081); o tempo GPU de 5,00 ms permanece registro histórico do PR #87.",
+        en: "The 17-argument eval_prop_surface signature was fixed in Plumb v0.1.0 and verified across Metal, SPIR-V, and HLSL in GitHub Actions (run 52810211081); the 5.00 ms GPU timing remains a historical PR #87 record.",
       },
       sourcePrNumber: 87,
       sourcePrUrl: "https://github.com/SouzaRodrigo61/bob/pull/87",
@@ -732,12 +743,12 @@ const BOB_FORK_DETAIL: BobForkDetail = {
         "PYTHONDONTWRITEBYTECODE=1 python3 -B research/surface-poc/biome/biome_bench.py --biome forest --out /tmp/r01-worker-c-verify/biome-forest",
       status: "VERIFIED",
       alt: {
-        pt: "Renderização em tempo real 1080p no Apple M4 Pro do bioma Floresta 100% procedural no fork do BOB: trilha de paralelepípedos, 49.771 lâminas de grama em GPU, samambaias, trevos, cogumelos, troncos caídos e blocos de granito com sombras projetadas.",
-        en: "Real-time 1080p Apple M4 Pro GPU render of the 100% procedural Forest biome in the BOB fork: cobblestone trail, 49,771 GPU grass blades, ferns, clovers, mushrooms, fallen logs, and granite boulders with cast shadows.",
+        pt: "Renderização em tempo real 1080p no Apple M4 Pro do bioma Floresta 100% procedural no Plumb (evoluído de Bndrwe/bob): trilha de paralelepípedos, 49.771 lâminas de grama em GPU, samambaias, trevos, cogumelos, troncos caídos e blocos de granito com sombras projetadas.",
+        en: "Real-time 1080p Apple M4 Pro GPU render of the 100% procedural Forest biome PoC in Plumb (evolved from Bndrwe/bob): cobblestone trail, 49,771 GPU grass blades, ferns, clovers, mushrooms, fallen logs, and granite boulders with cast shadows.",
       },
       caption: {
-        pt: "Bioma Floresta F_v4 (PR #100) — 100% procedural (zero PNGs/meshes em disco), reproduzido em 1920×1080 no Apple M4 Pro (3,15 ms total verificado localmente; 2,58 ms reportado no PR).",
-        en: "F_v4 Forest Biome (PR #100) — 100% procedural (zero disk PNGs/meshes), reproduced at 1920×1080 on Apple M4 Pro (3.15 ms total locally verified; 2.58 ms reported in PR).",
+        pt: "Bioma Floresta F_v4 (PoC de composição, PR hist. #100) — 100% procedural (zero PNGs/meshes em disco), reproduzido em 1920×1080 no Apple M4 Pro (3,15 ms total verificado localmente; 2,58 ms reportado no PR).",
+        en: "F_v4 Forest Biome (composition PoC, historical PR #100) — 100% procedural (zero disk PNGs/meshes), reproduced at 1920×1080 on Apple M4 Pro (3.15 ms total locally verified; 2.58 ms reported in PR).",
       },
     },
     {
@@ -754,12 +765,12 @@ const BOB_FORK_DETAIL: BobForkDetail = {
         "PYTHONDONTWRITEBYTECODE=1 python3 -B research/surface-poc/biome/biome_bench.py --biome alpine --out /tmp/r01-worker-c-verify/biome-alpine --skip-cross-api",
       status: "VERIFIED",
       alt: {
-        pt: "Renderização em tempo real 1080p do bioma Alpino guiado por dados (BiomeRecipe 304B) no fork do BOB: trilha de cascalho com pegadas deformáveis, neve acumulada em superfícies horizontais, paredões de granito com mapeamento triplanar adaptativo e tufos alpinos.",
-        en: "Real-time 1080p render of the data-driven Alpine Ridge biome (304B BiomeRecipe) in the BOB fork: gravel trail with deformable footprints, snow accumulation on upward-facing surfaces, adaptive triplanar granite slopes, and dry alpine tufts.",
+        pt: "Renderização em tempo real 1080p do bioma Alpino guiado por dados (BiomeRecipe 304B) no Plumb (evoluído de Bndrwe/bob): trilha de cascalho com pegadas deformáveis, neve acumulada em superfícies horizontais, paredões de granito com mapeamento triplanar adaptativo e tufos alpinos.",
+        en: "Real-time 1080p render of the data-driven Alpine Ridge biome PoC (304B BiomeRecipe) in Plumb (evolved from Bndrwe/bob): gravel trail with deformable footprints, snow accumulation on upward-facing surfaces, adaptive triplanar granite slopes, and dry alpine tufts.",
       },
       caption: {
-        pt: "Bioma Alpino F_v4 (PR #100) — mesmo shader sem branches por bioma (304B BiomeRecipe), reproduzido em 1920×1080 no Apple M4 Pro (1,56 ms total verificado localmente; 1,26 ms reportado no PR).",
-        en: "F_v4 Alpine Ridge Biome (PR #100) — same shader with zero biome branches (304B BiomeRecipe), reproduced at 1920×1080 on Apple M4 Pro (1.56 ms total locally verified; 1.26 ms reported in PR).",
+        pt: "Bioma Alpino F_v4 (PoC de composição, PR hist. #100) — mesmo shader sem branches por bioma (304B BiomeRecipe), reproduzido em 1920×1080 no Apple M4 Pro (1,56 ms total verificado localmente; 1,26 ms reportado no PR).",
+        en: "F_v4 Alpine Ridge Biome (composition PoC, historical PR #100) — same shader with zero biome branches (304B BiomeRecipe), reproduced at 1920×1080 on Apple M4 Pro (1.56 ms total locally verified; 1.26 ms reported in PR).",
       },
     },
     {
@@ -776,8 +787,8 @@ const BOB_FORK_DETAIL: BobForkDetail = {
         "PYTHONDONTWRITEBYTECODE=1 python3 -B research/surface-poc/biome/biome_bench.py --biome alpine --out /tmp/r01-worker-c-verify/biome-alpine --skip-cross-api",
       status: "VERIFIED",
       alt: {
-        pt: "Close-up 1080p da junção entre rochas, troncos caídos e terreno nevado no fork do BOB, demonstrando ground_skirt_blend com fusão por altura, normal blending e oclusão de contato.",
-        en: "1080p close-up of boulders, fallen logs, and snowy terrain junctions in the BOB fork, demonstrating ground_skirt_blend with height-based blending, normal blending, and contact AO.",
+        pt: "Close-up 1080p da junção entre rochas, troncos caídos e terreno nevado no Plumb, demonstrando ground_skirt_blend com fusão por altura, normal blending e oclusão de contato.",
+        en: "1080p close-up of boulders, fallen logs, and snowy terrain junctions in Plumb, demonstrating ground_skirt_blend with height-based blending, normal blending, and contact AO.",
       },
       caption: {
         pt: "Close-up de ground_skirt_blend (PR #100) — transição física entre rochas/troncos procedurais e terreno com height-blend e Contact AO.",
@@ -952,8 +963,8 @@ export const CANONICAL_PROFILE: CanonicalProfile = {
           en: "Spec-Driven Engineering & Open-Source Tooling",
         },
         summary: {
-          pt: "Ferramentas de automação e agentes sob especificação e testes, criador do codemode-cli (Rust + Rhai, CI verde) e autor do fork técnico GPU/Slang do BOB.",
-          en: "Test-verified agentic tooling governed by specs and automated checks, creator of codemode-cli (Rust + Rhai, passing CI), and author of a GPU/Slang technical fork of BOB.",
+          pt: "Ferramentas de automação e agentes sob especificação e testes, criador do codemode-cli (Rust + Rhai, CI verde) e autor do Plumb v0.1.0 (motor procedural GPU/Slang MIT evoluído de Bndrwe/bob, CI CPU verde).",
+          en: "Test-verified agentic tooling governed by specs and automated checks, creator of codemode-cli (Rust + Rhai, passing CI), and author of Plumb v0.1.0 (standalone MIT procedural GPU/Slang engine evolved from Bndrwe/bob, green CPU CI).",
         },
       },
     ],
@@ -2253,73 +2264,73 @@ export const CANONICAL_PROFILE: CanonicalProfile = {
 
     // ==================== GROUP 3: SYSTEMS & OPEN SOURCE ====================
     {
-      id: "case-bob-fork",
-      slug: "bob-gpu-procedural-fork",
+      id: "case-plumb",
+      slug: "plumb",
       group: "systems",
-      nature: "open_source_fork",
+      nature: "open_source_standalone",
       title: {
-        pt: "BOB (Fork Técnico de Bndrwe/bob): Pipeline GPU F_v4, Compiladores Slang & Biomas",
-        en: "BOB (Technical Fork of Bndrwe/bob): F_v4 GPU Pipeline, Slang Compilers & Biomes",
+        pt: "Plumb v0.1.0 — Motor Procedural GPU de Materiais & Assets em Slang",
+        en: "Plumb v0.1.0 — Procedural GPU Material & Asset Engine in Slang",
       },
       subtitle: {
-        pt: "141 commits e 101 PRs integrados no fork público (0 upstream): compressão BC7 em GPU (-75% VRAM), passe de material único 1080p em 0,213 ms (biomas completos em 1,56–3,15 ms) no Apple M4 Pro, compilador .mat.pipe e transpilador Blender/MaterialX → Slang",
-        en: "141 commits & 101 PRs merged in public fork (0 upstream): GPU BC7 compression (-75% VRAM), 0.213 ms single-material 1080p pass (full biomes 1.56–3.15 ms) on Apple M4 Pro, .mat.pipe compiler, and Blender/MaterialX-to-Slang transpiler",
+        pt: "Repositório MIT independente evoluído de Bndrwe/bob (base 689603988d) com CI CPU verde: 31 arquétipos Slang, 57 receitas .mat.pipe, pipeline GPU F_v4 + BC7 (-75% VRAM) e transpilador Blender/MaterialX → Slang",
+        en: "Standalone MIT repository evolved from Bndrwe/bob (base 689603988d) with green CPU CI: 31 Slang archetypes, 57 .mat.pipe recipes, F_v4 + BC7 GPU pipeline (-75% VRAM), and Blender/MaterialX-to-Slang transpiler",
       },
       organization: {
-        pt: "Open Source — Fork Público de Bndrwe/bob",
-        en: "Open Source — Public Fork of Bndrwe/bob",
+        pt: "Open Source (MIT) — Evoluído de Bndrwe/bob",
+        en: "Open Source (MIT) — Evolved from Bndrwe/bob",
       },
       role: {
-        pt: "Autor do Fork Técnico (SouzaRodrigo61/bob)",
-        en: "Technical Fork Author (SouzaRodrigo61/bob)",
+        pt: "Autor & Mantenedor (SouzaRodrigo61/plumb)",
+        en: "Author & Maintainer (SouzaRodrigo61/plumb)",
       },
-      period: { pt: "12/2026", en: "12/2026" },
+      period: { pt: "12/2026 · v0.1.0", en: "12/2026 · v0.1.0" },
       status: "VERIFIED",
       summary: {
-        pt: "Extensão técnica em fork público do motor 3D open-source BOB (criado por Bndrwe, MIT): migração dos 8 kernels GPU de raytracing para Slang em fonte única, trilha isolada de P&D GPU (F_v4 com BRDF LUT 64×64 RG16F, compressão BC7 Mode 6 em GPU, Visibility Buffer 64-bit e tile shading 8×8), compilador declarativo .mat.pipe (37 receitas), transpilador offline Blender/MaterialX → Slang, motor de biomas data-driven (304B BiomeRecipe) e governança arquitetural mecânica.",
-        en: "Technical extension in a public fork of the MIT open-source 3D engine BOB (created by Bndrwe): migrated all 8 GPU raytracing kernels to single-source Slang, built an isolated GPU R&D track (F_v4 with 64×64 RG16F BRDF LUT, GPU BC7 Mode 6 compression, 64-bit Visibility Buffer, and 8×8 compute tile shading), declarative .mat.pipe compiler (37 recipes), offline Blender/MaterialX-to-Slang transpiler, data-driven 304B BiomeRecipe renderer, and mechanical architecture guards.",
+        pt: "Motor procedural open-source independente sob licença MIT (SouzaRodrigo61/plumb v0.1.0), evoluído a partir de Bndrwe/bob (MIT, commit base 689603988d) preservando histórico Git e atribuição upstream: 31 arquétipos de materiais Slang, compilador declarativo .mat.pipe (57 receitas + DSL orgânica multi-zona zones(...)), pipeline GPU F_v4 + BC7 (-75% VRAM), empacotador PBR/GLB, transpilador offline Blender/MaterialX → Slang, CLI ./plumb e CI CPU-only verde no GitHub Actions.",
+        en: "Standalone MIT open-source procedural GPU material and asset engine (SouzaRodrigo61/plumb v0.1.0), evolved from Bndrwe/bob (MIT, base commit 689603988d) with full Git history and upstream attribution preserved: 31 Slang material archetypes, declarative .mat.pipe compiler (57 recipes + multi-zone organic zones(...) DSL), F_v4 + BC7 GPU bake pipeline (-75% VRAM), PBR/GLB packager, offline Blender/MaterialX-to-Slang transpiler, ./plumb CLI, and green CPU-only GitHub Actions CI.",
       },
       problem: {
-        pt: "Ao estender o núcleo enxuto do BOB para materiais procedurais PBR, cenas completas de biomas em 1080p e exportação GLB/USDZ pronta para engines de jogos, surgiram quatro gargalos: 42,67 MB de VRAM por material em 2048px, fragmentação entre shaders Metal/CPU sem ingestão de grafos Blender/MaterialX, ramificações hardcoded por bioma com costuras visíveis entre rochas e terreno, e risco de deriva arquitetural sob alta cadência de entrega.",
-        en: "Pushing BOB's lean core toward high-detail procedural PBR materials, full 1080p real-time biomes, and game-ready GLB/USDZ export exposed four bottlenecks: 42.67 MB VRAM per 2048px material, duplicated Metal/CPU shaders with no Blender/MaterialX ingestion, hardcoded biome branching with visible rock-to-terrain seams, and architectural drift under rapid iteration.",
+        pt: "Ao evoluir o núcleo enxuto herdado de Bndrwe/bob para materiais procedurais PBR em GPU, cenas de composição em 1080p e exportação GLB/USDZ pronta para engines, surgiram quatro gargalos: 42,67 MB de VRAM por material em 2048px, fragmentação entre shaders Metal/CPU sem ingestão de grafos Blender/MaterialX, ramificações hardcoded por bioma com costuras visíveis entre rochas e terreno, e necessidade de verificação automatizada contínua para evitar regressões arquiteturais.",
+        en: "Evolving the lean Bndrwe/bob core toward GPU-authored procedural PBR materials, 1080p composition studies, and engine-ready GLB/USDZ export exposed four bottlenecks: 42.67 MB VRAM per 2048px material, duplicated Metal/CPU shaders with no Blender/MaterialX ingestion, hardcoded biome branching with visible rock-to-terrain seams, and the need for automated CI guardrails against architectural drift.",
       },
       responsibility: {
-        pt: "Separação explícita: NÃO sou o criador original do BOB (criado por Andrew / Bndrwe). Dirigi, revisei e integrei os 141 commits exclusivos e 101 PRs no fork público SouzaRodrigo61/bob a partir do merge-base 689603988d usando fluxos multi-agente orientados por especificação, governados por .harness/architecture.toml e suítes automatizadas de testes. Zero PRs foram integrados ao upstream Bndrwe/bob.",
-        en: "Explicit attribution: I am NOT the original creator of BOB (created by Andrew / Bndrwe). I directed, reviewed, and merged all 141 fork-exclusive commits and 101 PRs into SouzaRodrigo61/bob from merge-base 689603988d using spec-driven multi-agent workflows governed by .harness/architecture.toml and automated verification suites. Zero PRs were merged upstream into Bndrwe/bob.",
+        pt: "Atribuição explícita: Plumb (SouzaRodrigo61/plumb v0.1.0, repositório MIT independente, isFork: false) evoluiu a partir de Bndrwe/bob (criado por Andrew / Bndrwe, MIT, base 689603988d), preservando copyright original, histórico Git completo e arquivo NOTICE. Dirigi, revisei e integrei os 150 commits próprios desde a base (incluindo os PRs históricos de desenvolvimento em SouzaRodrigo61/bob antes do lançamento standalone), sob especificações escritas, .harness/architecture.toml e CI automatizado. Zero PRs foram integrados ao upstream Bndrwe/bob.",
+        en: "Explicit attribution: Plumb (SouzaRodrigo61/plumb v0.1.0, standalone MIT repo, isFork: false) evolved from Bndrwe/bob (created by Andrew / Bndrwe, MIT, base 689603988d), preserving original copyright, full Git history, and NOTICE. I directed, reviewed, and integrated all 150 commits ahead of base (including historical development PRs on SouzaRodrigo61/bob prior to the standalone release), governed by written specs, .harness/architecture.toml, and automated CI. Zero PRs were merged upstream into Bndrwe/bob.",
       },
       approach: {
-        pt: "Combinou compilação Slang em fonte única (slangc 2026.24.2 para Metal MSL/AIR, Vulkan SPIR-V e D3D12 HLSL SM 6.0; execução validada em Apple Metal) com um pipeline GPU F_v4 focado em largura de banda e memória (BRDF LUT 8 KB em L1, BC7 Mode 6 em compute shader, Visibility Buffer 64-bit), dois compiladores de domínio (.mat.pipe e blend_to_slang.py) e contratos estritos em .harness/architecture.toml.",
-        en: "Combined single-source Slang compilation (slangc 2026.24.2 targeting Metal MSL/AIR, Vulkan SPIR-V, and D3D12 HLSL SM 6.0; GPU runtime validated on Apple Metal) with a bandwidth-oriented F_v4 GPU pipeline (8 KB L1 BRDF LUT, GPU BC7 Mode 6 compute, 64-bit VisBuffer), two domain compilers (.mat.pipe and blend_to_slang.py), and strict .harness/architecture.toml boundaries.",
+        pt: "Combinou compilação Slang em fonte única (slangc 2026.24.2 para Metal MSL/AIR, Vulkan SPIR-V 1.5, D3D12 HLSL SM 6.0 e CPU shader-sharedlib; execução GPU validada em Apple Metal) com um pipeline GPU F_v4 focado em largura de banda e memória (BRDF LUT 8 KB em L1, BC7 Mode 6 em compute shader, Visibility Buffer 64-bit), dois compiladores de domínio (.mat.pipe e blend_to_slang.py), o CLI ./plumb e uma esteira CPU-only no GitHub Actions validando invariantes determinísticos e arch-guard.",
+        en: "Combined single-source Slang compilation (slangc 2026.24.2 targeting Metal MSL/AIR, Vulkan SPIR-V 1.5, D3D12 HLSL SM 6.0, and CPU shader-sharedlib; GPU runtime validated on Apple Metal) with a bandwidth-oriented F_v4 GPU pipeline (8 KB L1 BRDF LUT, GPU BC7 Mode 6 compute, 64-bit VisBuffer), two domain compilers (.mat.pipe and blend_to_slang.py), the ./plumb CLI, and a CPU-only GitHub Actions workflow verifying deterministic invariants and arch-guard.",
       },
       architecturalDecisions: [
         {
-          pt: "Pipeline F_v4 (PR #89): BRDF LUT 64×64 RG16F (0,254 ms, max_err 4,88e-4), compressão GPU BC7 Mode 6 (0,815 ms, reduzindo VRAM 4× de 42,67 para 10,67 MB @ 2048px) e 64-bit VisBuffer + compute tile shading 8×8.",
-          en: "F_v4 pipeline (PR #89): 64×64 RG16F BRDF LUT (0.254 ms, max_err 4.88e-4), GPU BC7 Mode 6 compressor (0.815 ms, cutting VRAM 4× from 42.67 to 10.67 MB @ 2048px), and 64-bit VisBuffer + 8×8 compute tile shading.",
+          pt: "Pipeline F_v4 + BC7 (PR hist. #89 & cooker #110): BRDF LUT 64×64 RG16F (0,254 ms, max_err 4,88e-4), compressão GPU BC7 Mode 6 (0,815 ms, reduzindo VRAM 4× de 42,67 para 10,67 MB @ 2048px), empacotamento .glb e 64-bit VisBuffer + compute tile shading 8×8.",
+          en: "F_v4 + BC7 pipeline (historical PR #89 & cooker #110): 64×64 RG16F BRDF LUT (0.254 ms, max_err 4.88e-4), GPU BC7 Mode 6 compressor (0.815 ms, cutting VRAM 4× from 42.67 to 10.67 MB @ 2048px), .glb packaging, and 64-bit VisBuffer + 8×8 compute tile shading.",
         },
         {
-          pt: "Compilador declarativo .mat.pipe + deform_stamp.slang (PR #80): 37 receitas compactas emitindo MaterialDynamicContract JSON + wrappers Slang com ABI ContactStamp de 48 bytes (12/12 testes passando).",
-          en: "Declarative .mat.pipe compiler + deform_stamp.slang (PR #80): 37 compact recipes emitting MaterialDynamicContract JSON + thin Slang wrappers with a 48-byte ContactStamp ABI (12/12 tests passing).",
+          pt: "Compilador declarativo .mat.pipe + 31 arquétipos Slang (PRs hist. #80, #109, #110): 57 receitas compactas, DSL orgânica multi-zona zones(...), MaterialPhysicalProfile / Bekker-Wong e deform_stamp.slang com ABI ContactStamp de 48 bytes.",
+          en: "Declarative .mat.pipe compiler + 31 Slang archetypes (historical PRs #80, #109, #110): 57 compact recipes, multi-zone organic zones(...) DSL, MaterialPhysicalProfile / Bekker-Wong metadata, and deform_stamp.slang with a 48-byte ContactStamp ABI.",
         },
         {
-          pt: "Transpilador offline Blender/MaterialX → Slang (PR #47): Python stdlib puro (482 LOC) com ordenação topológica de DAG, detecção de ciclos e exportação MaterialX 1.38 XML.",
-          en: "Offline Blender/MaterialX-to-Slang transpiler (PR #47): pure Python stdlib (482 LOC) with topological DAG sorting, cycle/unsupported-node validation, and MaterialX 1.38 XML export.",
+          pt: "Transpilador offline Blender/MaterialX → Slang (PR hist. #47) e CLI ./plumb: Python stdlib puro (482 LOC) com ordenação topológica de DAG, detecção de ciclos, exportação MaterialX 1.38 XML e interface unificada ./plumb preservando compatibilidade com fluxos bob.",
+          en: "Offline Blender/MaterialX-to-Slang transpiler (historical PR #47) and ./plumb CLI: pure Python stdlib (482 LOC) with topological DAG sorting, cycle validation, MaterialX 1.38 XML export, and a unified ./plumb entrypoint preserving bob workflows.",
         },
         {
-          pt: "Biomas data-driven (PR #100): ABI 1:1 C++/Slang BiomeRecipe (304B) + GeologyProfile (48B), Triplanar Adaptativo (N.y < 0,65) e ground_skirt_blend para eliminar costuras entre rochas/troncos e terreno.",
-          en: "Data-driven biomes (PR #100): 1:1 C++/Slang BiomeRecipe (304B) + GeologyProfile (48B), Adaptive Triplanar (N.y < 0.65), and ground_skirt_blend removing rock/log-to-terrain seams.",
+          pt: "PoCs de composição data-driven (PR hist. #100): ABI 1:1 C++/Slang BiomeRecipe (304B) + GeologyProfile (48B), Triplanar Adaptativo (N.y < 0,65) e ground_skirt_blend para eliminar costuras entre rochas/troncos e terreno.",
+          en: "Data-driven composition PoCs (historical PR #100): 1:1 C++/Slang BiomeRecipe (304B) + GeologyProfile (48B), Adaptive Triplanar (N.y < 0.65), and ground_skirt_blend removing rock/log-to-terrain seams.",
         },
         {
-          pt: "Fronteira honesta de backend: compilação Slang verificada em 3 APIs (Metal, SPIR-V, HLSL), mas execução em GPU validada exclusivamente em Apple Metal (M4 Pro).",
-          en: "Honest backend boundary: Slang compilation verified across 3 APIs (Metal, SPIR-V, HLSL), while actual GPU runtime execution is validated solely on Apple Metal (M4 Pro).",
+          pt: "CI CPU-only verde & fronteira honesta de backend: GitHub Actions (run 52810211081) valida CLI, .mat.pipe, blend_to_slang, invariantes CPU shader-sharedlib (organic_skin_pores e avian_podotheca), compilação multi-API de forest_understory.slang (Metal, SPIR-V, HLSL) e arch-guard (<= 25 arquivos); execução GPU real permanece exclusiva de Apple Metal (M4 Pro).",
+          en: "Green CPU-only CI & honest backend boundary: GitHub Actions (run 52810211081) validates CLI, .mat.pipe, blend_to_slang, CPU shader-sharedlib invariants (organic_skin_pores & avian_podotheca), cross-API compilation of forest_understory.slang (Metal, SPIR-V, HLSL), and arch-guard (<= 25 files); actual GPU runtime remains Apple Metal-only (M4 Pro).",
         },
       ],
       result: {
-        pt: "Reproduzido localmente no Apple M4 Pro @ 1920×1080 (HEAD f2533e7093): passe isolado de material único (Cobblestone a 2m) caiu de 0,443 ms (F_v3.5) para 0,213 ms média / 0,218 ms P95 (F_v4) com PSNR 37,61 dB; VRAM caiu 4× (42,67 → 10,67 MB @ 2048px; 2,67 MB @ 1024px); Bioma Floresta completo rodou em 3,15 ms total (2,58 ms no registro do PR #100) e Alpino em 1,56 ms total (1,26 ms no registro do PR #100). Duas regressões vivas no HEAD (forest_bench.py e arch-guard 28/25) estão documentadas transparentemente.",
-        en: "Reproduced locally on Apple M4 Pro @ 1920×1080 (HEAD f2533e7093): isolated single-material near-field pass (Cobblestone at 2m) dropped from 0.443 ms (F_v3.5) to 0.213 ms avg / 0.218 ms P95 (F_v4) at 37.61 dB PSNR; VRAM dropped 4× (42.67 → 10.67 MB @ 2048px; 2.67 MB @ 1024px); full Forest biome rendered in 3.15 ms total (2.58 ms in PR #100 record) and Alpine in 1.56 ms total (1.26 ms in PR #100 record). Two live regressions at HEAD (forest_bench.py and arch-guard 28/25) are transparently documented.",
+        pt: "Lançamento standalone MIT Plumb v0.1.0 (HEAD be986cbffb) com CI CPU-only verde no GitHub Actions (run 52810211081) e as duas regressões anteriores resolvidas (forest_understory.slang atualizado para 17 args e arch-guard em 25/25 arquivos). Benchmarks reproduzidos localmente no Apple M4 Pro @ 1920×1080 (captura f2533e7093): passe isolado de material único (Cobblestone a 2m) caiu de 0,443 ms (F_v3.5) para 0,213 ms média / 0,218 ms P95 (F_v4) com PSNR 37,61 dB; VRAM caiu 4× (42,67 → 10,67 MB @ 2048px; 2,67 MB @ 1024px); PoCs de biomas completos rodaram em 3,15 ms (Floresta) e 1,56 ms (Alpino).",
+        en: "Standalone MIT release Plumb v0.1.0 (HEAD be986cbffb) with green CPU-only GitHub Actions CI (run 52810211081) and both prior regressions resolved (forest_understory.slang updated to 17 args and arch-guard passing at 25/25 files). Benchmarks locally reproduced on Apple M4 Pro @ 1920×1080 (capture commit f2533e7093): isolated single-material near-field pass (Cobblestone at 2m) dropped from 0.443 ms (F_v3.5) to 0.213 ms avg / 0.218 ms P95 (F_v4) at 37.61 dB PSNR; VRAM dropped 4× (42.67 → 10.67 MB @ 2048px; 2.67 MB @ 1024px); full biome PoCs rendered in 3.15 ms (Forest) and 1.56 ms (Alpine).",
       },
       evidenceVerification: {
-        pt: "Histórico rastreável por SHA no fork público SouzaRodrigo61/bob (HEAD f2533e7093, merge-base 689603988d), 6 renders 1080p reais reproduzidos no Apple M4 Pro com manifesto SHA-256 dos renders e separação explícita entre medições reproduzidas no M4 Pro e registros históricos de PR. Todas as métricas são determinísticas (timestamps GPU, bytes de VRAM, PSNR/MAE e invariantes físicos).",
-        en: "SHA-traceable history on public fork SouzaRodrigo61/bob (HEAD f2533e7093, merge-base 689603988d), 6 real 1080p renders reproduced on Apple M4 Pro backed by a SHA-256 verified render manifest, and explicit separation between M4 Pro local reproductions and historical PR records. All metrics are deterministic (GPU timestamps, VRAM bytes, PSNR/MAE, and physical invariants).",
+        pt: "Repositório público MIT SouzaRodrigo61/plumb (release v0.1.0, HEAD be986cbffb, merge-base 689603988d), execução verde do GitHub Actions (run 52810211081), PRs históricos de desenvolvimento preservados em SouzaRodrigo61/bob e 6 renders 1080p reais reproduzidos no Apple M4 Pro (commit f2533e7093) com manifesto SHA-256 e separação explícita entre medições reproduzidas em M4 Pro e registros históricos de PR.",
+        en: "Public MIT repository SouzaRodrigo61/plumb (release v0.1.0, HEAD be986cbffb, merge-base 689603988d), green GitHub Actions run (52810211081), historical development PRs preserved on SouzaRodrigo61/bob, and 6 real 1080p renders reproduced on Apple M4 Pro (commit f2533e7093) backed by a SHA-256 manifest and explicit separation between local M4 Pro reproductions and historical PR records.",
       },
       technologies: [
         "Slang (2026.24.2)",
@@ -2332,16 +2343,17 @@ export const CANONICAL_PROFILE: CanonicalProfile = {
         "Visibility Buffer",
         "MaterialX 1.38",
         "SPIR-V / HLSL (compile-verified)",
+        "GitHub Actions CI",
       ],
-      repositoryUrl: "https://github.com/SouzaRodrigo61/bob",
+      repositoryUrl: "https://github.com/SouzaRodrigo61/plumb",
       forkAttribution: {
-        isFork: true,
+        isFork: false,
         upstreamRepo: "Bndrwe/bob",
         upstreamUrl: "https://github.com/Bndrwe/bob",
         upstreamMergedPrs: 0,
         note: {
-          pt: "Fork público de Bndrwe/bob com 141 commits exclusivos e 101 PRs integrados no fork; 0 PRs integrados no upstream.",
-          en: "Public fork of Bndrwe/bob with 141 fork-exclusive commits and 101 fork-merged PRs; 0 PRs merged upstream.",
+          pt: "Repositório open-source MIT independente (SouzaRodrigo61/plumb v0.1.0) evoluído a partir de Bndrwe/bob (MIT, commit base 689603988d) com histórico Git completo, copyright original e arquivo NOTICE preservados; 0 PRs integrados no upstream.",
+          en: "Standalone MIT open-source repository (SouzaRodrigo61/plumb v0.1.0) evolved from Bndrwe/bob (MIT, base commit 689603988d) preserving full Git history, original copyright, and NOTICE; 0 PRs merged upstream.",
         },
       },
       repoStats: {
@@ -2720,8 +2732,8 @@ export const CANONICAL_PROFILE: CanonicalProfile = {
         en: "Spec-Driven Tooling, Systems & GPU",
       },
       description: {
-        pt: "Ferramentas de automação e agentes sob especificação e testes, CLI em Rust/Rhai e P&D procedural em Slang/Metal no fork do BOB.",
-        en: "Test-verified agentic tooling governed by specs, Rust/Rhai CLI engineering, and procedural Slang/Metal GPU R&D in the BOB technical fork.",
+        pt: "Ferramentas de automação e agentes sob especificação e testes, CLI em Rust/Rhai e motor procedural em Slang/Metal no Plumb v0.1.0.",
+        en: "Test-verified agentic tooling governed by specs, Rust/Rhai CLI engineering, and procedural Slang/Metal GPU engine work in Plumb v0.1.0.",
       },
       items: [
         {
@@ -2739,7 +2751,7 @@ export const CANONICAL_PROFILE: CanonicalProfile = {
         {
           name: "Slang Shaders, Apple Metal 4 & Compiladores de Domínio (.mat.pipe / DAG)",
           context: "project_oss",
-          tenureOrScope: { pt: "Fork técnico SouzaRodrigo61/bob (execução Metal M4 Pro)", en: "Technical fork SouzaRodrigo61/bob (M4 Pro Metal runtime)" },
+          tenureOrScope: { pt: "Plumb v0.1.0 (SouzaRodrigo61/plumb, MIT, CI CPU verde; runtime Metal M4 Pro)", en: "Plumb v0.1.0 (SouzaRodrigo61/plumb, MIT, green CPU CI; Metal M4 Pro runtime)" },
           status: "VERIFIED",
         },
         {
