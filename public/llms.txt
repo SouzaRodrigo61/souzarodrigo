@@ -1,11 +1,11 @@
-# Rodrigo Santos de Souza — Senior Mobile & Cross-Platform Engineer
+# Rodrigo Santos de Souza — Senior Software Engineer
 
 > Canonical, evidence-audited engineering profile for Rodrigo Santos de Souza (`souzarodrigo.com.br`).
 > Audited: 2026-12-30. Contains only verified facts and commercial track-record summaries.
 
 ## Identity & Contact
 - Name: Rodrigo Santos de Souza (Rodrigo Souza)
-- Role: Senior Mobile & Cross-Platform Engineer · iOS (Swift), Flutter, React Native & B2B2C SDKs · Full-Stack Systems
+- Role: Senior Software Engineer — Full-Stack, Backend & Mobile Systems
 - Location: Brasília, DF, Brazil (America/Sao_Paulo, UTC-3) — Remote & Hybrid
 - Website (PT-BR): https://souzarodrigo.com.br
 - Website (EN): https://souzarodrigo.com.br/en

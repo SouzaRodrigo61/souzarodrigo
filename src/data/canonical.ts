@@ -907,20 +907,20 @@ export const CANONICAL_PROFILE: CanonicalProfile = {
   },
   positioning: {
     primaryHeadline: {
-      pt: "Engenheiro Mobile & Multiplataforma Sênior · iOS (Swift), Flutter, React Native & SDKs B2B2C · Sistemas Full-Stack",
-      en: "Senior Mobile & Cross-Platform Engineer · iOS (Swift), Flutter, React Native & B2B2C SDKs · Full-Stack Systems",
+      pt: "Engenheiro de Software Sênior — Sistemas Full-Stack, Backend & Mobile",
+      en: "Senior Software Engineer — Full-Stack, Backend & Mobile Systems",
     },
     shortRole: {
-      pt: "Engenheiro Mobile & Multiplataforma Sênior · iOS, Flutter, RN & Full-Stack",
-      en: "Senior Mobile & Cross-Platform Engineer · iOS, Flutter, RN & Full-Stack",
+      pt: "Senior Software Engineer · Full-Stack · Backend · Sistemas Mobile",
+      en: "Senior Software Engineer · Full-Stack · Backend · Mobile Systems",
     },
     heroSubtitle: {
-      pt: "10+ anos entregando apps iOS (Swift), Flutter, React Native e SDKs B2B2C para Caixa, PagSeguro, Natura e fintechs — com base comercial full-stack em Java (Quarkus/Spring Batch), Node.js e .NET Core, produtos próprios em Rust/PostgreSQL e engenharia orientada a especificações e testes.",
-      en: "10+ years shipping iOS (Swift), Flutter, React Native apps, and B2B2C SDKs for Caixa, PagSeguro, Natura, and fintechs — backed by commercial full-stack experience in Java (Quarkus/Spring Batch), Node.js, and .NET Core, own Rust/PostgreSQL products, and spec-driven, test-verified engineering.",
+      pt: "10+ anos entregando aplicativos móveis, modernizações bancárias e sistemas de missão crítica para Caixa, Banco do Brasil, PagSeguro, Natura e fintechs — combinando mobile nativo e multiplataforma, backends distribuídos, produtos próprios em Rust/PostgreSQL e engenharia orientada a especificações e testes.",
+      en: "10+ years shipping mobile apps, banking modernizations, and mission-critical systems for Caixa, Banco do Brasil, PagSeguro, Natura, and fintechs — spanning native and cross-platform mobile, enterprise backends, own Rust/PostgreSQL products, and spec-driven, test-verified engineering.",
     },
     summary: {
-      pt: "Engenheiro mobile e multiplataforma sênior em Brasília com 10+ anos de experiência entregando sistemas de missão crítica em bancos, fintechs e produtos próprios. Atuação comercial consolidada em iOS nativo (Swift/UIKit/Combine), Flutter (BLoC) e React Native (SDKs B2B2C e Native Modules), apoiada por sólida base full-stack em Java (Quarkus/Spring Batch), Node.js, .NET Core e Next.js, além de produtos próprios em Rust (Axum) e PostgreSQL multi-tenant.",
-      en: "Senior mobile and cross-platform engineer based in Brasília with 10+ years of experience shipping mission-critical systems across banks, fintechs, and own products. Commercial track record across native iOS (Swift/UIKit/Combine), Flutter (BLoC), and React Native (B2B2C SDKs and Native Modules), backed by enterprise full-stack delivery in Java (Quarkus/Spring Batch), Node.js, .NET Core, and Next.js, plus own Rust (Axum) and multi-tenant PostgreSQL products.",
+      pt: "Engenheiro de software sênior em Brasília com 10+ anos de carreira entregando sistemas de missão crítica em bancos, fintechs e produtos próprios. Atuação comercial consolidada em iOS nativo (Swift/UIKit/Combine), Flutter (BLoC), React Native (SDKs B2B2C e Native Modules), modernização backend Java (Quarkus/Spring Batch) e Node.js, além de atuação recente em .NET Core e Next.js. Em produtos próprios, startup encerrada e open source, constrói sistemas em Rust (Axum, CLI, Rhai) e pipelines procedurais em GPU com Slang e Apple Metal.",
+      en: "Senior software engineer based in Brasília with 10+ years of experience shipping mission-critical systems across banks, fintechs, and own products. Commercial track record across native iOS (Swift/UIKit/Combine), Flutter (BLoC), React Native (B2B2C SDKs and Native Modules), enterprise backend modernization in Java (Quarkus/Spring Batch) and Node.js, plus recent .NET Core and Next.js work. Across own products, a wound-down startup, and open source, builds Rust systems (Axum, CLI, Rhai) and GPU procedural pipelines in Slang and Apple Metal.",
     },
     secondarySpecializations: [
       {

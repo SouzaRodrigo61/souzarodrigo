@@ -151,7 +151,7 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
                 {identity.displayName}
               </h1>
               <p className="text-lg font-medium tracking-[-0.015em] text-emerald-400 sm:text-xl">
-                {positioning.primaryHeadline[locale]}
+                {positioning.shortRole[locale]}
               </p>
             </div>
 
