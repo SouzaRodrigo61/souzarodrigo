@@ -10,6 +10,10 @@ export const NATURE_BADGE_LABELS: Record<ProjectNature, Record<Locale, string>> 
       pt: "Open Source Original",
       en: "Open-Source Original",
     },
+    open_source_standalone: {
+      pt: "Open Source · MIT",
+      en: "Standalone Open Source · MIT",
+    },
     open_source_fork: { pt: "Fork Open Source", en: "Open-Source Fork" },
   };
 
@@ -24,6 +28,7 @@ export function getNatureBadgeClasses(nature: ProjectNature): string {
     case "voluntary":
       return "border-zinc-700 bg-zinc-900/80 text-zinc-300";
     case "open_source_original":
+    case "open_source_standalone":
       return "border-emerald-500/30 bg-emerald-950/30 text-emerald-300";
     case "open_source_fork":
       return "border-amber-500/30 bg-amber-950/30 text-amber-200";

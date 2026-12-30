@@ -103,7 +103,7 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
   );
 
   const systemsCount = getCaseStudiesByGroup("systems").length;
-  const bobStudy = getCaseStudyBySlug("bob-gpu-procedural-fork");
+  const plumbStudy = getCaseStudyBySlug("plumb");
   const codemodeStudy = getCaseStudyBySlug("codemode-cli");
   const swiftDataStudy = getCaseStudyBySlug("swiftdata-tca");
   const rtkStudy = getCaseStudyBySlug("rtk-fork");
@@ -409,64 +409,76 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
             </p>
           </div>
 
-          {/* BOB Featured Preview Panel */}
-          {bobStudy && bobStudy.bobDetail ? (
+          {/* Plumb v0.1.0 Featured Preview Panel */}
+          {plumbStudy && plumbStudy.bobDetail ? (
             <article className="space-y-6 rounded-xl border border-zinc-800 bg-[#111114] p-5 sm:p-6">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded border border-amber-500/30 bg-amber-950/30 px-2 py-0.5 text-xs font-medium text-amber-200">
-                      <GitFork className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-950/30 px-2 py-0.5 text-xs font-medium text-emerald-300">
+                      <ShieldCheck className="h-3.5 w-3.5" />
                       {isEn
-                        ? "Public Technical Fork of Bndrwe/bob (0 upstream PRs)"
-                        : "Fork Técnico Público de Bndrwe/bob (0 PRs upstream)"}
+                        ? "Standalone Open Source · MIT · v0.1.0 · CPU CI Green"
+                        : "Open Source Independente · MIT · v0.1.0 · CI CPU Verde"}
                     </span>
-                    <span className="font-mono text-xs text-zinc-400 tabular-nums">
-                      141 commits · 101 fork PRs
+                    <span className="inline-flex items-center gap-1 rounded border border-zinc-800 bg-[#09090b] px-2 py-0.5 font-mono text-xs text-zinc-400 tabular-nums">
+                      <GitFork className="h-3 w-3 text-zinc-500" />
+                      {isEn
+                        ? `${plumbStudy.bobDetail.commitsSinceBase} commits · evolved from Bndrwe/bob`
+                        : `${plumbStudy.bobDetail.commitsSinceBase} commits · evoluído de Bndrwe/bob`}
                     </span>
                   </div>
 
                   <h3 className="text-xl font-semibold tracking-[-0.02em] text-zinc-50">
                     <Link
-                      href={getCaseStudyPath(bobStudy.slug, locale)}
+                      href={getCaseStudyPath(plumbStudy.slug, locale)}
                       className="transition-colors hover:text-emerald-400"
                     >
-                      {bobStudy.title[locale]}
+                      {plumbStudy.title[locale]}
                     </Link>
                   </h3>
 
                   <p className="max-w-3xl text-sm leading-relaxed text-zinc-300">
-                    {bobStudy.subtitle[locale]}
+                    {plumbStudy.subtitle[locale]}
                   </p>
                 </div>
 
                 <div className="flex shrink-0 flex-wrap gap-2.5">
                   <Link
-                    href={getCaseStudyPath(bobStudy.slug, locale)}
+                    href={getCaseStudyPath(plumbStudy.slug, locale)}
                     className="inline-flex items-center gap-1.5 rounded-md bg-zinc-50 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
                   >
                     <span>
                       {isEn
-                        ? "Full BOB Case Study"
-                        : "Estudo Completo do BOB"}
+                        ? "Full Plumb Case Study"
+                        : "Estudo Completo do Plumb"}
                     </span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                   <a
-                    href={bobStudy.bobDetail.forkRepoUrl}
+                    href={plumbStudy.bobDetail.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 bg-[#09090b] px-3.5 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-zinc-50"
                   >
-                    <span>SouzaRodrigo61/bob</span>
+                    <span>SouzaRodrigo61/plumb</span>
                     <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={plumbStudy.bobDetail.releaseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-[#09090b] px-3 py-2 font-mono text-xs text-emerald-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-200"
+                  >
+                    <span>{plumbStudy.bobDetail.releaseTag}</span>
+                    <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
               </div>
 
               {/* 2 Real Apple M4 Pro 1080p Renders Preview */}
               <div className="grid gap-4 md:grid-cols-2">
-                {bobStudy.bobDetail.renders.slice(0, 2).map((render) => (
+                {plumbStudy.bobDetail.renders.slice(0, 2).map((render) => (
                   <figure
                     key={render.filename}
                     className="overflow-hidden rounded-lg border border-zinc-800 bg-[#09090b]"
@@ -493,7 +505,9 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
                           rel="noopener noreferrer"
                           className="text-emerald-400 hover:underline"
                         >
-                          PR #{render.originatingPrNumber} ↗
+                          {isEn
+                            ? `Dev PR #${render.originatingPrNumber} ↗`
+                            : `PR hist. #${render.originatingPrNumber} ↗`}
                         </a>
                       </div>
                     </figcaption>
@@ -502,7 +516,7 @@ export function PortfolioShell({ locale }: { locale: Locale }) {
               </div>
 
               <p className="border-t border-zinc-800/80 pt-3 text-xs leading-relaxed text-zinc-400">
-                {bobStudy.bobDetail.attributionNotice[locale]}
+                {plumbStudy.bobDetail.attributionNotice[locale]}
               </p>
             </article>
           ) : null}

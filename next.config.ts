@@ -19,12 +19,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/projects/bob",
-        destination: "/projects/bob-gpu-procedural-fork",
+        destination: "/projects/plumb",
+        permanent: true,
+      },
+      {
+        source: "/projects/bob-gpu-procedural-fork",
+        destination: "/projects/plumb",
         permanent: true,
       },
       {
         source: "/en/projects/bob",
-        destination: "/en/projects/bob-gpu-procedural-fork",
+        destination: "/en/projects/plumb",
+        permanent: true,
+      },
+      {
+        source: "/en/projects/bob-gpu-procedural-fork",
+        destination: "/en/projects/plumb",
         permanent: true,
       },
       {

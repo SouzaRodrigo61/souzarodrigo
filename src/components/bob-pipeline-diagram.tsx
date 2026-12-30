@@ -16,11 +16,12 @@ export function BobPipelineDiagram({
       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
         <h3 className="text-base font-semibold tracking-[-0.015em] text-zinc-50">
           {isEn
-            ? "Simplified Procedural GPU Pipeline"
-            : "Diagrama Simplificado do Pipeline GPU Procedural"}
+            ? "Plumb v0.1.0 Procedural GPU Pipeline"
+            : "Diagrama do Pipeline GPU Procedural do Plumb v0.1.0"}
         </h3>
         <span className="font-mono text-xs text-zinc-400">
-          slangc {detail.captureEnvironment.slangcVersion} · Metal 4 (M4 Pro)
+          slangc {detail.captureEnvironment.slangcVersion} · Metal 4 (M4 Pro) ·{" "}
+          {isEn ? "CPU CI Green" : "CI CPU Verde"}
         </span>
       </div>
 
@@ -38,7 +39,10 @@ export function BobPipelineDiagram({
           </div>
           <ul className="space-y-1.5 font-mono text-xs text-zinc-300">
             <li className="rounded bg-zinc-900 px-2 py-1">
-              {isEn ? ".mat.pipe (37 recipes)" : ".mat.pipe (37 receitas)"}
+              {isEn ? ".mat.pipe (57 recipes)" : ".mat.pipe (57 receitas)"}
+            </li>
+            <li className="rounded bg-zinc-900 px-2 py-1">
+              {isEn ? "31 Slang archetypes" : "31 arquétipos Slang"}
             </li>
             <li className="rounded bg-zinc-900 px-2 py-1">
               Blender / .mtlx 1.38
@@ -81,10 +85,10 @@ export function BobPipelineDiagram({
           </div>
           <ul className="space-y-1.5 font-mono text-xs text-zinc-300">
             <li className="rounded bg-zinc-900 px-2 py-1">
-              blend_to_slang.py (PR #47)
+              ./plumb CLI + mat_pipe.py
             </li>
             <li className="rounded bg-zinc-900 px-2 py-1">
-              mat_pipe.py (PR #80)
+              blend_to_slang.py
             </li>
             <li className="rounded bg-zinc-900 px-2 py-1">
               deform_stamp (48B ABI)
@@ -119,7 +123,7 @@ export function BobPipelineDiagram({
               {isEn ? "Procedural GPU" : "GPU Procedural"}
             </div>
             <div className="text-sm font-semibold text-zinc-50">
-              F_v4 Pipeline (PR #89 &amp; #100)
+              F_v4 Pipeline (Metal + BC7)
             </div>
           </div>
           <ul className="space-y-1.5 font-mono text-xs text-zinc-300">
@@ -185,8 +189,8 @@ export function BobPipelineDiagram({
               </div>
               <div className="text-[11px] text-zinc-400">
                 {isEn
-                  ? "Compilation verified only"
-                  : "Verificado apenas em compilação"}
+                  ? "Compile-verified in CPU CI only"
+                  : "Apenas compilação verificada no CI CPU"}
               </div>
             </div>
           </div>

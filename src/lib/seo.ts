@@ -251,6 +251,7 @@ export function buildRootJsonLd() {
   const ossCases = caseStudies.filter(
     (study) =>
       study.nature === "open_source_original" ||
+      study.nature === "open_source_standalone" ||
       study.nature === "open_source_fork",
   );
 

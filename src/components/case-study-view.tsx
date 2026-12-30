@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowUpRight,
+  CheckCircle2,
   ExternalLink,
   GitFork,
   Mail,
@@ -172,6 +173,34 @@ export function CaseStudyView({
               </a>
             ) : null}
 
+            {study.bobDetail ? (
+              <>
+                <a
+                  href={study.bobDetail.releaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 px-3.5 py-2 font-mono text-xs font-medium text-emerald-300 transition-colors hover:border-emerald-400/50 hover:text-emerald-200"
+                >
+                  <span>
+                    {isEn
+                      ? `Release ${study.bobDetail.releaseTag}`
+                      : `Release ${study.bobDetail.releaseTag}`}
+                  </span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={study.bobDetail.ciRunUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/20 px-3.5 py-2 text-xs font-medium text-emerald-300 transition-colors hover:border-emerald-400/50 hover:text-emerald-200"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>{isEn ? "CPU CI Green" : "CI CPU Verde"}</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </>
+            ) : null}
+
             {study.externalUrl ? (
               <a
                 href={study.externalUrl}
@@ -219,34 +248,34 @@ export function CaseStudyView({
           </div>
         </header>
 
-        {/* Fork vs Upstream Clarity Box */}
+        {/* Upstream Attribution & Standalone Lineage Box */}
         {study.bobDetail ? (
           <section
             aria-label={
               isEn
-                ? "Fork versus upstream attribution"
-                : "Separação Fork vs Upstream"
+                ? "Upstream attribution and lineage"
+                : "Atribuição upstream e linhagem"
             }
-            className="space-y-4 rounded-xl border border-amber-500/35 bg-amber-950/20 p-5 sm:p-6"
+            className="space-y-4 rounded-xl border border-emerald-500/30 bg-emerald-950/15 p-5 sm:p-6"
           >
             <div className="flex items-start gap-2.5">
-              <GitFork className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+              <GitFork className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
               <div className="space-y-1">
-                <h2 className="text-base font-semibold text-amber-100">
+                <h2 className="text-base font-semibold text-emerald-100">
                   {isEn
-                    ? "Fork vs Upstream Attribution (Explicit Separation)"
-                    : "Separação Explícita: Fork Técnico vs Upstream"}
+                    ? "Upstream Attribution & Lineage (Bndrwe/bob → Plumb v0.1.0)"
+                    : "Atribuição Upstream e Linhagem (Bndrwe/bob → Plumb v0.1.0)"}
                 </h2>
-                <p className="text-sm leading-relaxed text-amber-100/90">
+                <p className="text-sm leading-relaxed text-zinc-200">
                   {study.bobDetail.attributionNotice[locale]}
                 </p>
               </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-amber-500/20 bg-[#09090b]/80 p-4 text-xs">
+              <div className="rounded-lg border border-zinc-800 bg-[#09090b]/85 p-4 text-xs">
                 <div className="font-semibold text-zinc-100">
-                  {isEn ? "Inherited Upstream" : "Base Upstream Herdada"}
+                  {isEn ? "Inherited MIT Upstream" : "Base MIT Upstream Herdada"}
                 </div>
                 <p className="mt-1 leading-relaxed text-zinc-300">
                   <a
@@ -259,8 +288,8 @@ export function CaseStudyView({
                   </a>{" "}
                   ({study.bobDetail.upstreamAuthor}) —{" "}
                   {isEn
-                    ? "Original MIT 3D engine (.pipe DSL, CSG kernel, CPU path tracer). Diverged at merge-base "
-                    : "Motor 3D MIT original (DSL .pipe, kernel CSG, path tracer CPU). Divergência no merge-base "}
+                    ? "Original MIT 3D engine (.pipe DSL, CSG kernel, CPU path tracer), with original copyright, LICENSE, NOTICE, and full Git history preserved from base commit "
+                    : "Motor 3D MIT original (DSL .pipe, kernel CSG, path tracer CPU), com copyright original, LICENSE, NOTICE e histórico Git completo preservados a partir do commit base "}
                   <span className="font-mono text-zinc-200">
                     {study.bobDetail.mergeBaseSha.slice(0, 10)}
                   </span>
@@ -268,35 +297,40 @@ export function CaseStudyView({
                 </p>
               </div>
 
-              <div className="rounded-lg border border-amber-500/20 bg-[#09090b]/80 p-4 text-xs">
+              <div className="rounded-lg border border-zinc-800 bg-[#09090b]/85 p-4 text-xs">
                 <div className="font-semibold text-zinc-100">
                   {isEn
-                    ? "Public Technical Fork (My Work)"
-                    : "Fork Técnico Público (Minha Autoria)"}
+                    ? "Standalone MIT Release (My Work)"
+                    : "Lançamento MIT Independente (Minha Autoria)"}
                 </div>
                 <p className="mt-1 leading-relaxed text-zinc-300">
                   <a
-                    href={study.bobDetail.forkRepoUrl}
+                    href={study.bobDetail.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono text-emerald-400 hover:underline"
                   >
-                    SouzaRodrigo61/bob ↗
+                    SouzaRodrigo61/plumb ↗
                   </a>{" "}
-                  (HEAD{" "}
+                  ({study.bobDetail.releaseTag}, HEAD{" "}
                   <span className="font-mono text-zinc-200">
-                    {study.bobDetail.forkHeadSha.slice(0, 10)}
+                    {study.bobDetail.headSha.slice(0, 10)}
                   </span>
                   ) —{" "}
                   <span className="font-mono text-zinc-100">
-                    {study.bobDetail.forkExclusiveCommits}
+                    {study.bobDetail.commitsSinceBase}
                   </span>{" "}
-                  {isEn ? "fork commits" : "commits exclusivos"} ·{" "}
-                  <span className="font-mono text-zinc-100">
-                    {study.bobDetail.forkMergedPrs}
-                  </span>{" "}
-                  {isEn ? "fork PRs merged" : "PRs integrados no fork"} ·{" "}
-                  <span className="font-mono text-amber-200">
+                  {isEn ? "commits ahead of base" : "commits desde a base"} ·{" "}
+                  <a
+                    href={study.bobDetail.ciRunUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-emerald-300 hover:underline"
+                  >
+                    {isEn ? "CPU CI green ↗" : "CI CPU verde ↗"}
+                  </a>{" "}
+                  ·{" "}
+                  <span className="font-mono text-zinc-300">
                     0 {isEn ? "upstream PRs merged" : "PRs no upstream"}
                   </span>
                   .
@@ -328,7 +362,7 @@ export function CaseStudyView({
           </section>
         ) : null}
 
-        {/* ==================== BOB SPECIAL VISUAL DEEP-DIVE ==================== */}
+        {/* ==================== PLUMB SPECIAL VISUAL DEEP-DIVE ==================== */}
         {study.bobDetail ? (
           <div className="space-y-12">
             {/* Simplified Pipeline Diagram */}
@@ -351,8 +385,8 @@ export function CaseStudyView({
                 </h2>
                 <p className="text-sm text-zinc-400">
                   {isEn
-                    ? "All six captures were reproduced locally at 1920×1080 on Apple M4 Pro (Metal 4) from commit f2533e7093 — zero external PNGs or stock renders."
-                    : "Todas as seis capturas foram reproduzidas localmente em 1920×1080 no Apple M4 Pro (Metal 4) a partir do commit f2533e7093 — zero PNGs externos ou imagens ilustrativas."}
+                    ? `All six captures were reproduced locally at 1920×1080 on Apple M4 Pro (Metal 4) from commit ${study.bobDetail.renderCaptureCommitSha.slice(0, 10)} (preserved in Plumb's Git history) — zero external PNGs or stock renders.`
+                    : `Todas as seis capturas foram reproduzidas localmente em 1920×1080 no Apple M4 Pro (Metal 4) a partir do commit ${study.bobDetail.renderCaptureCommitSha.slice(0, 10)} (preservado no histórico Git do Plumb) — zero PNGs externos ou imagens ilustrativas.`}
                 </p>
               </div>
 
@@ -385,7 +419,9 @@ export function CaseStudyView({
                           rel="noopener noreferrer"
                           className="text-emerald-400 hover:underline"
                         >
-                          PR #{render.originatingPrNumber} ↗
+                          {isEn
+                            ? `Dev PR #${render.originatingPrNumber} ↗`
+                            : `PR hist. #${render.originatingPrNumber} ↗`}
                         </a>
                       </div>
                     </figcaption>
@@ -413,8 +449,8 @@ export function CaseStudyView({
                   <span className="rounded border border-emerald-500/35 bg-emerald-950/35 px-2 py-0.5 text-xs text-emerald-300">
                     {getBenchmarkStatusLabel("VERIFIED", locale)} —{" "}
                     {isEn
-                      ? "Reproduced locally at HEAD"
-                      : "Reproduzido localmente no HEAD"}
+                      ? "Reproduced locally on M4 Pro"
+                      : "Reproduzido localmente no M4 Pro"}
                   </span>
                   <span className="rounded border border-amber-500/35 bg-amber-950/35 px-2 py-0.5 text-xs text-amber-200">
                     {getBenchmarkStatusLabel("REPORTED", locale)} —{" "}
@@ -437,12 +473,12 @@ export function CaseStudyView({
                         {isEn ? "Before (Baseline)" : "Antes (Baseline)"}
                       </th>
                       <th className="p-3.5 font-semibold">
-                        {isEn ? "After (F_v4 Fork)" : "Depois (Fork F_v4)"}
+                        {isEn ? "After (Plumb F_v4)" : "Depois (Plumb F_v4)"}
                       </th>
                       <th className="p-3.5 font-semibold">
                         {isEn
-                          ? "Delta, Caveats & Source PR"
-                          : "Delta, Ressalvas & PR Fonte"}
+                          ? "Delta, Caveats & Historical PR"
+                          : "Delta, Ressalvas & PR Histórico"}
                       </th>
                     </tr>
                   </thead>
@@ -507,7 +543,7 @@ export function CaseStudyView({
                             rel="noopener noreferrer"
                             className="mt-1.5 inline-block font-mono text-xs text-emerald-400 hover:underline"
                           >
-                            PR #{row.sourcePrNumber} ({row.sourceCommitSha}) ↗
+                            {isEn ? "Dev PR" : "PR hist."} #{row.sourcePrNumber} ({row.sourceCommitSha}) ↗
                           </a>
                         </td>
                       </tr>
@@ -557,7 +593,7 @@ export function CaseStudyView({
                       <div className="space-y-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-medium text-zinc-400">
-                            {isEn ? "After (F_v4)" : "Depois (F_v4)"}
+                            {isEn ? "After (Plumb F_v4)" : "Depois (Plumb F_v4)"}
                           </span>
                           <span
                             className={`rounded border px-1.5 py-0.5 text-[11px] font-medium ${getBenchmarkBadgeClasses(row.afterStatus)}`}
@@ -596,7 +632,7 @@ export function CaseStudyView({
                         rel="noopener noreferrer"
                         className="inline-block font-mono text-xs text-emerald-400 hover:underline"
                       >
-                        PR #{row.sourcePrNumber} ({row.sourceCommitSha}) ↗
+                        {isEn ? "Dev PR" : "PR hist."} #{row.sourcePrNumber} ({row.sourceCommitSha}) ↗
                       </a>
                     </div>
                   </article>
@@ -691,15 +727,22 @@ export function CaseStudyView({
           </section>
         ) : null}
 
-        {/* BOB Curated PRs & Audit Caveats */}
+        {/* Plumb Historical Development PRs & Audit Caveats */}
         {study.bobDetail ? (
           <div className="space-y-8">
             <section className="space-y-4">
-              <h2 className="text-xl font-semibold tracking-[-0.02em] text-zinc-50">
-                {isEn
-                  ? "Curated Fork PR Evidence"
-                  : "Evidências em PRs Curados do Fork"}
-              </h2>
+              <div className="space-y-1">
+                <h2 className="text-xl font-semibold tracking-[-0.02em] text-zinc-50">
+                  {isEn
+                    ? "Historical Development PRs (Prior to Plumb v0.1.0)"
+                    : "PRs Históricos de Desenvolvimento (Pré-Plumb v0.1.0)"}
+                </h2>
+                <p className="text-xs leading-relaxed text-zinc-400">
+                  {isEn
+                    ? "These verified pull requests document the development milestones on SouzaRodrigo61/bob whose complete Git history was carried forward into the standalone MIT SouzaRodrigo61/plumb v0.1.0 release."
+                    : "Estes pull requests verificados documentam os marcos de desenvolvimento em SouzaRodrigo61/bob cujo histórico Git completo foi preservado no lançamento MIT independente SouzaRodrigo61/plumb v0.1.0."}
+                </p>
+              </div>
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {study.bobDetail.curatedPrs.map((pr) => (
                   <li
@@ -713,7 +756,7 @@ export function CaseStudyView({
                         rel="noopener noreferrer"
                         className="font-mono font-semibold text-emerald-400 hover:underline"
                       >
-                        PR #{pr.number} ↗
+                        {isEn ? `Dev PR #${pr.number} ↗` : `PR hist. #${pr.number} ↗`}
                       </a>
                       <span className="font-mono text-xs text-zinc-400">
                         {pr.mergeCommitSha}
@@ -732,8 +775,8 @@ export function CaseStudyView({
                 <AlertTriangle className="h-4 w-4 text-amber-300" />
                 <h2>
                   {isEn
-                    ? "Known Limitations & Open Regressions"
-                    : "Limitações Explícitas e Regressões Documentadas"}
+                    ? "Known Limitations, Scope & Resolved Regressions"
+                    : "Limitações Explícitas, Escopo e Regressões Resolvidas"}
                 </h2>
               </div>
               <ul className="list-disc space-y-2 pl-5 text-xs leading-relaxed text-zinc-300 marker:text-zinc-600">
