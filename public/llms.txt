@@ -1,0 +1,41 @@
+# Rodrigo Santos de Souza — Senior Mobile & Cross-Platform Engineer
+
+> Canonical, evidence-audited engineering profile for Rodrigo Santos de Souza (`souzarodrigo.com.br`).
+> Audited: 2026-12-30. Contains only verified facts and commercial track-record summaries.
+
+## Identity & Contact
+- Name: Rodrigo Santos de Souza (Rodrigo Souza)
+- Role: Senior Mobile & Cross-Platform Engineer · iOS (Swift), Flutter, React Native & B2B2C SDKs · Full-Stack Systems
+- Location: Brasília, DF, Brazil (America/Sao_Paulo, UTC-3) — Remote & Hybrid
+- Website (PT-BR): https://souzarodrigo.com.br
+- Website (EN): https://souzarodrigo.com.br/en
+- Technical Advisory: https://souzarodrigo.com.br/consultoria (PT-BR) · https://souzarodrigo.com.br/en/consultoria (EN)
+- GitHub: https://github.com/SouzaRodrigo61
+- LinkedIn: https://www.linkedin.com/in/souzarodrigo61
+- Email: souza.rodrigo61@gmail.com
+- Languages: Portuguese (Native), English (Intermediate — technical reading, writing, and asynchronous collaboration)
+- CV Policy: No public PDF URL is hosted for privacy. Request PT or EN CV via email (souza.rodrigo61@gmail.com).
+
+## Commercial Career (10+ Years Total Software Engineering, since 06/2016)
+- Payroll-Loan Fintech (NDA, 02/2026 – present) — Full-Stack Mobile Developer: Flutter CLT credit funnel, BLoC + restartable() Home consolidation, dual-stack B2B2C white-label SDK (React Native & Flutter) with OpenFeature and Datadog RUM/Logs, Maestro E2E, and contributions to .NET Core eligibility microservice & Next.js universal deep linking.
+- Qintess -> Caixa Econômica Federal — Loterias Caixa (10/2022 – 12/2025) — iOS Developer: Official national lottery app used by millions; maintained legacy Swift/UIKit (Storyboard/XIB) + MVC core and built new features (Favorite Bets, Marketplace) in MVVM + Combine, Diffable Data Sources, and Core Data; VoiceOver, Apple Wallet, server-time sync, Git Flow & Xcode Archive releases.
+- Invillia -> PagSeguro (12/2021 – 09/2022) — iOS Developer: FGTS anniversary-withdrawal flows in Swift 5.4 (XIB -> ViewCode/SwiftUI), iOS-side Flutter Method Channel, feature toggles, Bitrise CI/CD.
+- Vizir -> Natura & Co (04/2021 – 12/2021) — Mobile Developer: Hybrid native iOS (Swift ViewCode) + React Native (iOS Native Modules) for Natura Pay & Natura FVN; AWS Node.js/TypeScript backend, Elasticsearch/Kibana, GitHub Actions CI.
+- Qintess -> Brazilian Federal Police (11/2020 – 03/2021) — Systems Analyst: Legacy Java 6–8 sustentation and production incident fixes.
+- Connectis -> Banco do Brasil (2019 – 2020) — Systems Analyst: Hybrid migration of card-network interchange validation (Visa, Mastercard, Elo) from COBOL mainframe to Java Quarkus, Spring Batch, COBOL online APIs, and Angular 8 on Docker/Kubernetes/Rancher/Jenkins/Elasticsearch.
+- Cast Group -> Banco do Brasil (2018 – 2019) — Mid-Level Systems Analyst: SBP Blockchain project (Hyperledger Fabric, Node.js, CouchDB, OpenShift) and Data Administration systems (COBOL, Natural, JCL, Java, AngularJS).
+- Stefanini (06/2016 – 08/2018) — Junior Systems Analyst: COBOL/Natural mainframe maintenance & migration, Java services, AngularJS.
+
+## Own Products, Venture & Volunteer Work
+- Kernos (https://kernos.com.br · https://kernos.com.br/wms, 2026 – present, Founder & Developer): Live mobile-first inventory & WMS product (advertising WMS/DF-e, Bling ERP integration, and MCP on live /wms page); Rust (Axum, tokio-postgres), integration-tested multi-tenant PostgreSQL isolation (with negative control), React + Vite, Cloudflare Workers, Clerk.
+- DivinaPay (2024 – 2025, Co-Founder & Lead Developer, Co-Founded Venture wound down in 2025): Cashless event payments platform in Flutter 3.31+, Rust (Axum/Salvo), PostgreSQL/Supabase, Svelte 5, Docker/Coolify.
+- Multi-Tenant Campaign Management System (2023 – present, Volunteer Developer): Evolved from Flutter MVP to Next.js + Rust (Axum) + multi-tenant PostgreSQL on Brazilian VPS via Coolify/Docker.
+
+## Open-Source & Systems Engineering
+- BOB Technical Fork (https://github.com/SouzaRodrigo61/bob): Public technical fork of Bndrwe/bob (NOT original creator; 141 fork-exclusive commits directed, reviewed, and merged via spec-driven multi-agent workflows, 101 fork PRs, 0 PRs merged upstream). Built single-source Slang GPU shaders (compile-verified for Metal MSL/AIR, Vulkan SPIR-V, D3D12 HLSL SM 6.0; GPU runtime executed solely on Apple Metal M4 Pro), F_v4 GPU pipeline (locally reproduced @ 1080p M4 Pro: 0.443 -> 0.213 ms single-material near-field cobblestone pass at 37.61 dB PSNR; 42.67 -> 10.67 MB BC7 VRAM @ 2048px; full biomes Forest 3.15 ms / Alpine 1.56 ms), .mat.pipe compiler (37 recipes), and offline Blender/MaterialX 1.38 XML-to-Slang DAG transpiler.
+- codemode-cli (https://github.com/SouzaRodrigo61/codemode-cli): Original MIT Rust + Rhai sandboxed CLI for programmatic tool calling (57 commits, 9 integration test suites, passing GitHub Actions CI). Powered internally by an in-process Rust library fork of rtk-ai/rtk (https://github.com/SouzaRodrigo61/rtk, Apache-2.0, 0 upstream PRs; not original authorship).
+- SwiftDataTCA (https://github.com/SouzaRodrigo61/SwiftDataTCA): Original MIT Swift/SwiftUI reference bridging SwiftData and TCA (87 stars, 12 forks verified 2026-12-30, merged community PRs).
+
+## Case Study Routes
+- PT-BR: /projects/fintech-credito-consignado, /projects/loterias-caixa-ios, /projects/banco-do-brasil-modernizacao, /projects/pagseguro-fgts, /projects/natura-mobile-hibrido, /projects/kernos, /projects/divinapay, /projects/gestao-campanhas-multi-tenant, /projects/bob-gpu-procedural-fork, /projects/codemode-cli, /projects/swiftdata-tca, /projects/rtk-fork
+- EN: /en/projects/fintech-credito-consignado, /en/projects/loterias-caixa-ios, /en/projects/banco-do-brasil-modernizacao, /en/projects/pagseguro-fgts, /en/projects/natura-mobile-hibrido, /en/projects/kernos, /en/projects/divinapay, /en/projects/gestao-campanhas-multi-tenant, /en/projects/bob-gpu-procedural-fork, /en/projects/codemode-cli, /en/projects/swiftdata-tca, /en/projects/rtk-fork
